@@ -38,6 +38,13 @@ export default function Workspace() {
   return (
     <div className="workspace-shell">
       <main className="workspace" role="main" aria-label="Developer Workspace">
+        {state.explorerOpen && (
+          <div
+            className="explorer-mobile-backdrop"
+            onClick={() => setState((p) => ({ ...p, explorerOpen: false }))}
+            aria-hidden="true"
+          />
+        )}
         <Explorer />
         <div className="workspace-center">
           <EditorPanel />
@@ -52,10 +59,10 @@ export default function Workspace() {
             type="button"
             className="status-item"
             onClick={() => openFile("/git/graph")}
-            title="Open simulated Git Graph"
+            title="Open Career Git Graph"
           >
             <GitBranch size={12} />
-            <span>{activeBranch} (simulated)</span>
+            <span>{activeBranch}</span>
           </button>
           <span className="status-sep" />
           <span className="status-muted">{state.activeTab || "No file selected"}</span>

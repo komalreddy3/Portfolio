@@ -1,18 +1,19 @@
-// Centralized Portfolio Data Layer for Komal Reddy Koukuntla
+// Centralized Portfolio Data Layer for Komal Reddy
 // Single source of truth shared across Workspace, Terminal, Git Simulation, and Recruiter Mode.
 
 export const portfolioData = {
   profile: {
-    name: "Komal Reddy Koukuntla",
-    displayName: "Komal Reddy",
+    name: "Komal Reddy",
+    fullName: "Komal Reddy Koukuntla",
     handle: "komalreddy3",
-    role: "Full-Stack Engineer",
+    role: "Software Engineer",
     location: "Hyderabad, India",
     currentCompany: "AppZoy",
     currentCompanyUrl: "https://appzoy.com",
-    status: "Software Engineer at AppZoy — Event-Driven Healthcare Systems",
+    status: "Software Engineer at AppZoy",
+    focusSummary: "Backend Engineering | System Design | Cloud & Container Orchestration",
     tagline:
-      "Full-stack software engineer building event-driven medical imaging pipelines, Go & Kubernetes tooling, and React/Node.js web applications.",
+      "I am a Software Engineer currently working on medical imaging systems, contributing to backend development and the engineering of healthcare software.",
     avatar: "/profile.png",
     email: "workwithkomalreddy@gmail.com",
     discord: "!KomalReddyK",
@@ -21,32 +22,34 @@ export const portfolioData = {
     linkedin: "https://www.linkedin.com/in/komalreddyk/",
     resumeAvailable: false,
     bio: [
-      "I'm Komal Reddy Koukuntla from Hyderabad, India — a Computer Science & Engineering graduate from NIT Manipur (9.43 CPI, Institute & Chairman's Gold Medalist).",
-      "Currently working as a Software Engineer at AppZoy, where I build event-driven healthcare imaging pipelines, HL7 V2 integrations, dedicated AI services, and containerized systems with Docker Swarm.",
-      "Outside of engineering, I enjoy reading books, watching K-dramas, and keeping both my codebases and workspace organized."
+      "I am Komal Reddy from Hyderabad, India. I graduated with a B.Tech in Computer Science and Engineering from NIT Manipur with a 9.43 CPI, receiving both the Institute Gold Medal and the Chairman's Gold Medal.",
+      "I currently work as a Software Engineer at AppZoy, where I work on medical imaging systems and contribute to DICOM processing, healthcare integrations, backend services, and containerized infrastructure.",
+      "Outside of work, I enjoy reading books, watching K-dramas, and keeping my codebases and workspace clean and organized."
     ],
     interests: [
-      "Distributed Systems & Event-Driven Architecture",
-      "Healthcare Informatics (DICOM, Orthanc, HL7 V2)",
-      "Cloud & Container Orchestration (Kubernetes, Docker Swarm)",
-      "Go Microservices & Full-Stack Web Engineering"
+      "Backend Engineering",
+      "System Design",
+      "Distributed Systems",
+      "Cloud Computing",
+      "Container Orchestration",
+      "Backend Infrastructure"
     ],
     coreFocus: [
       {
-        title: "Distributed Systems & Event Streams",
-        desc: "Event-driven DICOM pipelines with Orthanc, NATS Pub-Sub messaging, and GCP Pub/Sub."
+        title: "Backend Engineering",
+        desc: "I build and maintain backend services in Go and Node.js, focusing on reliable data flow and clean APIs."
+      },
+      {
+        title: "System Design & Distributed Messaging",
+        desc: "I work with event-driven messaging using GCP Pub/Sub and NATS Pub-Sub across decoupled services."
       },
       {
         title: "Cloud & Container Orchestration",
-        desc: "Docker Swarm, Kubernetes event watchers, Helm charts, and Linux systems."
+        desc: "I work with Docker Swarm, Kubernetes, Helm charts, and Linux systems to run services reliably."
       },
       {
-        title: "Healthcare Informatics",
-        desc: "DICOM imaging protocols, Orthanc servers, OHIF viewers, and HL7 V2 parsers."
-      },
-      {
-        title: "Full-Stack Web & Go Engineering",
-        desc: "React.js frontends paired with Node.js APIs and dedicated Go backend services."
+        title: "Healthcare Integrations & Imaging",
+        desc: "I contribute to medical imaging workflows with DICOM, Orthanc, OHIF, and HL7 V2 messaging."
       }
     ]
   },
@@ -61,7 +64,7 @@ export const portfolioData = {
     cpi: "9.43",
     honors: ["Institute Gold Medal", "Chairman's Gold Medal"],
     summary:
-      "Graduated with a 9.43 CPI in Computer Science and Engineering, receiving both the Institute Gold Medal and the Chairman's Gold Medal.",
+      "I graduated in Computer Science and Engineering from NIT Manipur with a 9.43 CPI, receiving both the Institute Gold Medal and the Chairman's Gold Medal.",
     coursework: [
       "Data Structures",
       "Algorithms",
@@ -73,6 +76,7 @@ export const portfolioData = {
     ]
   },
 
+  // Reverse chronological order: newest role first
   experience: [
     {
       id: "appzoy",
@@ -83,26 +87,67 @@ export const portfolioData = {
       location: "Hyderabad, India",
       isCurrent: true,
       summary:
-        "Engineering event-driven medical imaging (DICOM/Orthanc) pipelines with NATS and GCP Pub/Sub, HL7 V2 healthcare messaging, dedicated AI microservices, and containerized components deployed with Docker Swarm.",
+        "I work on medical imaging systems, contributing to DICOM processing, healthcare integrations, backend services, and containerized infrastructure.",
+      contributionGroups: [
+        {
+          area: "DICOM Processing and Orthanc",
+          items: [
+            "I contributed to DICOM processing workflows involving Orthanc.",
+            "I worked on improving and debugging medical imaging data-processing workflows."
+          ]
+        },
+        {
+          area: "GCP Pub/Sub",
+          items: [
+            "I contributed to messaging and event communication using Google Cloud Pub/Sub."
+          ]
+        },
+        {
+          area: "HL7 Healthcare Integrations",
+          items: [
+            "I worked on HL7 V2 support for HMS and LIS integrations.",
+            "I contributed to healthcare messaging and interoperability."
+          ]
+        },
+        {
+          area: "AI Integrations",
+          items: [
+            "I contributed to integrating AI capabilities through dedicated service integrations and OpenAI APIs."
+          ]
+        },
+        {
+          area: "Docker Swarm",
+          items: [
+            "I contributed to containerizing and deploying system components using Docker Swarm."
+          ]
+        },
+        {
+          area: "Debugging and Documentation",
+          items: [
+            "I worked extensively on debugging complex issues across services and integrations.",
+            "I wrote and maintained technical documentation covering features, implementation details, and debugging workflows."
+          ]
+        }
+      ],
       contributions: [
-        "Built event-driven DICOM processing workflows with Orthanc, NATS Pub-Sub, and GCP Pub/Sub.",
-        "Integrated HL7 V2 parser pipelines for Hospital Management Systems (HMS) and LIS data exchange.",
-        "Developed AI integrations in a dedicated service using OpenAI APIs.",
-        "Resolved data-persistence issues across storage and service layers.",
-        "Containerized core system components using Docker Swarm with secret management.",
-        "Authored detailed feature and debugging documentation for engineering workflows."
+        "Contributed to DICOM processing workflows involving Orthanc and debugged medical imaging data pipelines.",
+        "Contributed to messaging and event communication using Google Cloud Pub/Sub.",
+        "Worked on HL7 V2 support for HMS and LIS integrations and healthcare interoperability.",
+        "Contributed to integrating AI capabilities through dedicated service integrations and OpenAI APIs.",
+        "Contributed to containerizing and deploying system components using Docker Swarm.",
+        "Worked on debugging issues across services and wrote technical documentation for features and workflows."
       ],
       techStack: [
-        "React",
         "Node.js",
-        "Docker Swarm",
         "Python",
+        "React",
+        "Docker Swarm",
         "DICOM",
         "Orthanc",
         "OHIF",
         "HL7 V2",
-        "NATS Pub-Sub",
         "GCP Pub/Sub",
+        "NATS Pub-Sub",
         "OpenAI APIs"
       ]
     },
@@ -115,12 +160,12 @@ export const portfolioData = {
       location: "Gurugram / Remote",
       isCurrent: false,
       summary:
-        "Designed auto-remediation mechanisms in Go and engineered event-driven communication using NATS Pub-Sub for Kubernetes orchestration.",
+        "I worked on auto-remediation mechanisms in Go and event-driven communication using NATS Pub-Sub for Kubernetes orchestration.",
       contributions: [
-        "Contributed to an auto-remediation system in Go using a watcher mechanism to monitor Kubernetes events and reduce manual intervention.",
-        "Implemented a NATS Pub-Sub communication model between orchestrator and notifier services.",
-        "Worked across Kubernetes networking primitives including pods, services, and Helm configurations.",
-        "Documented platform architecture and operational workflows."
+        "I contributed to an auto-remediation system in Go, using a watcher mechanism to monitor Kubernetes events and reduce manual work.",
+        "I worked on a NATS Pub-Sub model so the orchestrator and notifier services could communicate reliably.",
+        "I worked with Kubernetes networking concepts including pods, services, and Helm configurations.",
+        "I wrote clear documentation for features and operational workflows."
       ],
       techStack: ["Go", "Kubernetes", "Helm", "NATS Pub-Sub", "Linux"]
     },
@@ -133,11 +178,11 @@ export const portfolioData = {
       location: "Gurugram / Remote",
       isCurrent: false,
       summary:
-        "Enhanced Devtron's open-source Kubernetes management platform CLI and cluster integrations.",
+        "I worked on Devtron's open-source Kubernetes management platform CLI and cluster integrations.",
       contributions: [
-        "Upgraded Devtron's Cobra CLI in Go with commands for update, deletion, and notification settings.",
-        "Built and verified CLI integrations against live Kubernetes clusters on Linux.",
-        "Worked with Linux process management, permissions, and Git rebasing workflows."
+        "I added new commands to Devtron's Cobra CLI in Go for update, deletion, and notification settings.",
+        "I worked on CLI integrations against Kubernetes clusters on Linux.",
+        "I learned Linux permissions and processes, as well as Git workflows like rebasing."
       ],
       techStack: ["Go", "Cobra CLI", "Kubernetes", "Linux", "Git"]
     }
@@ -151,14 +196,14 @@ export const portfolioData = {
       category: "Backend & Orchestration",
       status: "Repository Available",
       description:
-        "Attendance management microservice backend built in Go with PostgreSQL persistence, JWT-authenticated role management, and Kubernetes deployment manifests.",
+        "I built this attendance management backend service in Go with PostgreSQL storage, JWT role authentication, and Kubernetes deployment configs.",
       implementationDetails:
-        "Configured dependency injection using Wire, structured REST routes with Gorilla Mux, integrated Go-PG for PostgreSQL, and packaged containerized Kubernetes deployment manifests.",
+        "I used Wire for dependency injection, Gorilla Mux for REST routing, Go-PG for PostgreSQL queries, and wrote Docker and Kubernetes deployment manifests.",
       features: [
-        "REST API built in Go with Gorilla Mux routing",
-        "JWT authentication and CORS middleware",
-        "PostgreSQL persistence via Go-PG",
-        "Dependency injection wired with Google Wire",
+        "REST API in Go with Gorilla Mux routing",
+        "JWT authentication and CORS support",
+        "PostgreSQL persistence using Go-PG",
+        "Dependency injection configured with Wire",
         "Docker and Kubernetes deployment configuration"
       ],
       techStack: ["Go", "Docker", "Kubernetes", "PostgreSQL", "JWT", "Wire", "Mux Router", "Go-PG"],
@@ -174,13 +219,13 @@ export const portfolioData = {
       category: "Machine Learning & UI",
       status: "Live",
       description:
-        "Movie recommendation engine combining popularity-based, content-based (TF-IDF), and collaborative filtering (KNN) approaches.",
+        "I built a movie recommendation app that combines popularity-based, content-based (TF-IDF), and collaborative filtering (KNN) methods.",
       implementationDetails:
-        "Processed sparse movie metadata matrices using TF-IDF vectorization and KNN classification, served through an interactive Streamlit web application.",
+        "I worked with sparse movie metadata matrices using TF-IDF vectorization and KNN classification, and deployed the interface on Streamlit Cloud.",
       features: [
         "Popularity-based, content-based, and collaborative filtering recommendations",
         "TF-IDF vectorization and KNN similarity matching",
-        "Interactive web interface deployed on Streamlit Cloud"
+        "Interactive web interface hosted on Streamlit Cloud"
       ],
       techStack: ["Python", "Machine Learning", "KNN", "TF-IDF", "Streamlit", "Pandas"],
       modules: ["Recommendation Models (KNN + TF-IDF)", "Dataset Processing (Pandas)", "Streamlit Web UI"],
@@ -189,108 +234,25 @@ export const portfolioData = {
       repoUrl: "https://github.com/komalreddy3/MRS1_PD"
     },
     {
-      id: "keeper-app",
-      repoName: "KeeperApp",
-      title: "Keeper App",
-      category: "Frontend",
-      status: "Live",
-      description:
-        "Note-keeping web application allowing users to create, view, and remove note cards with immediate client-side state updates.",
-      implementationDetails:
-        "Built with modular React components and hooks for predictable unidirectional state updates.",
-      features: [
-        "Create and delete note cards dynamically",
-        "Modular React component hierarchy with hooks",
-        "Deployed statically on GitHub Pages"
-      ],
-      techStack: ["React.js", "JavaScript", "HTML5", "CSS3", "React Hooks"],
-      modules: ["React Components", "Hooks State Management", "CSS Styling"],
-      screenshot: "/noteimage.png",
-      liveUrl: "https://komalreddy3.github.io/KeeperApp/",
-      repoUrl: "https://github.com/komalreddy3/KeeperApp"
-    },
-    {
       id: "simon-game",
       repoName: "SimonGame",
       title: "Simon Game",
       category: "Frontend",
       status: "Live",
       description:
-        "Electronic memory sequence game with synchronized light and audio cues where players repeat progressively longer patterns.",
+        "I built a memory sequence game in React where players repeat random patterns of lights and sounds as levels get harder.",
       implementationDetails:
-        "Synchronized state machine intervals with procedural audio playback and responsive button event handling.",
+        "I synchronized state timers with audio playback and handled fast button clicks without input lag.",
       features: [
-        "Randomized sequence generation with progressive difficulty",
-        "Synchronized visual and audio cues",
-        "Responsive keyboard and click interactions"
+        "Random sequence generation with increasing difficulty",
+        "Synchronized visual highlights and sound cues",
+        "Responsive button interactions"
       ],
       techStack: ["React.js", "JavaScript", "HTML5", "CSS3", "React Hooks", "Audio Synthesis"],
       modules: ["Sequence State Machine", "Audio Feedback", "Interactive Pad UI"],
       screenshot: "/simonimage.png",
       liveUrl: "https://komalreddy3.github.io/SimonGame/",
       repoUrl: "https://github.com/komalreddy3/SimonGame"
-    },
-    {
-      id: "drum-kit",
-      repoName: "DrumKit",
-      title: "Drum Kit",
-      category: "Frontend",
-      status: "Live",
-      description:
-        "Interactive drum synthesizer triggering acoustic drum samples via keyboard shortcuts (W, A, S, D, J, K, L) or pointer clicks.",
-      implementationDetails:
-        "Handled concurrent audio playback and immediate keyboard event listeners with visual press feedback.",
-      features: [
-        "Keyboard (W, A, S, D, J, K, L) and click/tap triggers",
-        "Real-time audio sample playback",
-        "Responsive button press animations"
-      ],
-      techStack: ["JavaScript", "HTML5", "CSS3", "DOM Events", "Audio"],
-      modules: ["Keyboard & Click Listeners", "Audio Trigger Engine", "Drum Pad Layout"],
-      screenshot: "/drumimage.png",
-      liveUrl: "https://komalreddy3.github.io/DrumKit/",
-      repoUrl: "https://github.com/komalreddy3/DrumKit"
-    },
-    {
-      id: "dice-game",
-      repoName: "dice",
-      title: "Dice Game",
-      category: "Frontend",
-      status: "Live",
-      description:
-        "Two-player randomized dice game that renders dice faces and determines the round winner.",
-      implementationDetails:
-        "Implemented clean DOM manipulation and randomized dice face rendering.",
-      features: [
-        "Two-player randomized dice rolls",
-        "Dynamic dice face image updates",
-        "Instant winner announcement"
-      ],
-      techStack: ["JavaScript", "HTML5", "CSS3", "DOM Manipulation"],
-      modules: ["Random Roll Logic", "DOM Face Renderer"],
-      screenshot: "/dcimage.png",
-      liveUrl: "https://komalreddy3.github.io/dice/",
-      repoUrl: "https://github.com/komalreddy3/dice"
-    },
-    {
-      id: "counter-app",
-      repoName: "CounterApp",
-      title: "Counter App",
-      category: "Frontend",
-      status: "Live",
-      description:
-        "Minimalist counter application supporting increment, decrement, and reset operations with React hooks.",
-      implementationDetails:
-        "Implemented atomic React state transitions with a clean, focused interface.",
-      features: [
-        "Increment, decrement, and reset controls",
-        "React Hooks state management"
-      ],
-      techStack: ["React.js", "JavaScript", "HTML5", "CSS3", "React Hooks"],
-      modules: ["Counter State Hook", "Control Interface"],
-      screenshot: "/counterimage.png",
-      liveUrl: "https://komalreddy3.github.io/CounterApp/",
-      repoUrl: "https://github.com/komalreddy3/CounterApp"
     }
   ],
 
@@ -299,20 +261,11 @@ export const portfolioData = {
       id: "languages",
       title: "Programming Languages",
       skills: [
-        { name: "Go", context: "CLI tools, microservices, and Kubernetes event watchers at Devtron & personal projects" },
-        { name: "JavaScript (ES6+)", context: "Daily full-stack development across React frontends and Node.js APIs" },
-        { name: "Python", context: "DICOM integration scripting, ML recommender models, and automation" },
-        { name: "C++", context: "Algorithms, data structures, and academic coursework at NIT Manipur" },
-        { name: "C", context: "Systems programming, memory management, and operating systems labs" }
-      ]
-    },
-    {
-      id: "frontend",
-      title: "Frontend Technologies",
-      skills: [
-        { name: "React.js", context: "Component architecture, custom hooks, SPA routing, and state management" },
-        { name: "HTML5", context: "Semantic markup, accessibility, and modern DOM APIs" },
-        { name: "CSS3", context: "Flexbox, CSS Grid, responsive layouts, and design systems" }
+        { name: "Go", context: "CLI tools, backend services, and Kubernetes watchers at Devtron and in personal projects" },
+        { name: "JavaScript (ES6+)", context: "Backend APIs in Node.js and web interfaces in React" },
+        { name: "Python", context: "Integration scripts, ML recommender models, and backend tasks" },
+        { name: "C++", context: "Algorithms, data structures, and coursework at NIT Manipur" },
+        { name: "C", context: "Systems programming basics, memory management, and OS labs" }
       ]
     },
     {
@@ -320,38 +273,46 @@ export const portfolioData = {
       title: "Backend & Messaging",
       skills: [
         { name: "Node.js", context: "REST APIs, asynchronous event processing, and backend services" },
-        { name: "NATS Pub-Sub", context: "Event-driven communication between orchestrators, notifiers, and imaging pipelines" },
-        { name: "GCP Pub/Sub", context: "Cloud event streaming for healthcare imaging workflows" }
+        { name: "GCP Pub/Sub", context: "Event communication in medical imaging workflows" },
+        { name: "NATS Pub-Sub", context: "Service-to-service messaging in Kubernetes and imaging pipelines" }
+      ]
+    },
+    {
+      id: "devops-cloud",
+      title: "Cloud, Containers & Tools",
+      skills: [
+        { name: "Docker & Docker Swarm", context: "Containerizing and deploying system components with secrets" },
+        { name: "Kubernetes", context: "Pods, services, event watching, and controller patterns at Devtron" },
+        { name: "Helm", context: "Packaging and configuring Kubernetes releases" },
+        { name: "Linux", context: "Permissions, process management, shell scripts, and debugging" },
+        { name: "Git & GitHub", context: "Branching, rebasing, code reviews, and GitHub Pages" }
       ]
     },
     {
       id: "databases",
       title: "Databases & Storage",
       skills: [
-        { name: "PostgreSQL", context: "Relational modeling, indexing, foreign keys, and Go-PG integration" },
+        { name: "PostgreSQL", context: "Relational tables, indexing, foreign keys, and Go-PG integration" },
         { name: "MySQL", context: "Relational schema design and transactional queries" },
-        { name: "MongoDB", context: "Document persistence and flexible schema collections" }
-      ]
-    },
-    {
-      id: "devops-cloud",
-      title: "DevOps, Cloud & Tools",
-      skills: [
-        { name: "Kubernetes", context: "Pods, services, event watching, and controller patterns at Devtron" },
-        { name: "Docker & Docker Swarm", context: "Containerization, secret management, and multi-service orchestration" },
-        { name: "Helm", context: "Kubernetes package and release configuration" },
-        { name: "Linux", context: "Process control, permissions, shell scripting, and system diagnostics" },
-        { name: "Git & GitHub", context: "Branching workflows, rebasing, code reviews, and GitHub Pages" }
+        { name: "MongoDB", context: "Document storage and flexible schemas" }
       ]
     },
     {
       id: "healthcare",
       title: "Healthcare Informatics",
       skills: [
-        { name: "DICOM", context: "Radiology imaging protocol standard, metadata tags, and image routing" },
-        { name: "Orthanc", context: "Open-source DICOM server configuration and event-driven processing" },
-        { name: "OHIF Viewer", context: "Web-based zero-footprint medical imaging viewer integration" },
-        { name: "HL7 V2", context: "Healthcare messaging parser bridging Hospital Management Systems (HMS) and LIS" }
+        { name: "DICOM", context: "Medical imaging standard, metadata handling, and processing workflows" },
+        { name: "Orthanc", context: "Open-source DICOM server workflows and debugging" },
+        { name: "OHIF Viewer", context: "Web-based medical imaging viewer integration" },
+        { name: "HL7 V2", context: "Healthcare messaging support for HMS and LIS integrations" }
+      ]
+    },
+    {
+      id: "frontend",
+      title: "Frontend Technologies",
+      skills: [
+        { name: "React.js", context: "Component architecture, custom hooks, and state management" },
+        { name: "HTML5 & CSS3", context: "Semantic markup, accessibility, Flexbox, and CSS Grid" }
       ]
     }
   ]

@@ -55,28 +55,24 @@ export default function IdentityModal() {
               <h2 id="identity-modal-title" className="identity-name">
                 {profile.name}
               </h2>
-              <div className="identity-role">
-                {profile.role} · {profile.currentCompany}
-              </div>
+              <div className="identity-role">{profile.status}</div>
               <div className="identity-edu">
                 {education.shortName} · B.Tech CSE ({education.cpi} CPI · Gold Medalist)
               </div>
             </div>
           </div>
 
-          {/* Terminal-style manifest */}
-          <div className="identity-manifest" aria-label="Developer manifest">
+          <div className="identity-manifest" aria-label="My developer manifest">
             <div><span className="im-key">NAME:</span> <span>{profile.name}</span></div>
             <div><span className="im-key">ROLE:</span> <span>{profile.role}</span></div>
-            <div><span className="im-key">LOCATION:</span> <span>{profile.location}</span></div>
-            <div><span className="im-key">FOCUS:</span> <span>Full-Stack Web, Distributed Systems &amp; Healthcare Tech</span></div>
+            <div><span className="im-key">FOCUS:</span> <span>{profile.focusSummary}</span></div>
             <div><span className="im-key">STATUS:</span> <span>{profile.status}</span></div>
           </div>
 
           <p className="identity-intro">{profile.tagline}</p>
 
           <div className="identity-interests">
-            <div className="identity-sublabel">Technical Interests</div>
+            <div className="identity-sublabel">My Technical Interests</div>
             <div className="identity-tags">
               {profile.interests.map((item) => (
                 <span key={item} className="identity-tag">{item}</span>
@@ -120,7 +116,7 @@ export default function IdentityModal() {
             }}
           >
             <FolderGit2 size={14} />
-            <span>Explore Projects</span>
+            <span>Explore My Projects</span>
           </button>
           <button
             type="button"
@@ -131,7 +127,7 @@ export default function IdentityModal() {
             }}
           >
             <Briefcase size={14} />
-            <span>Recruiter Summary</span>
+            <span>Recruiter View</span>
           </button>
         </div>
       </div>

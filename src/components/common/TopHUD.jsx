@@ -25,16 +25,16 @@ export default function TopHUD() {
         type="button"
         className="hud-brand-btn"
         onClick={() => setState((p) => ({ ...p, profileModalOpen: true }))}
-        title="Open developer identity (/etc/developer/identity)"
+        title="Open my profile (/etc/developer/identity)"
         aria-label="Open developer identity modal"
       >
         <img
           src={assetUrl(pd.profile.avatar)}
-          alt={pd.profile.displayName}
+          alt={pd.profile.name}
           className="hud-avatar"
         />
         <span className="hud-brand-text">
-          <span className="hud-name">{pd.profile.displayName}</span>
+          <span className="hud-name">{pd.profile.name}</span>
           <span className="hud-role">{pd.profile.role}</span>
         </span>
       </button>
@@ -47,7 +47,7 @@ export default function TopHUD() {
           onClick={() => setMode("workspace")}
           role="tab"
           aria-selected={mode === "workspace"}
-          title="Interactive Developer Workspace (R)"
+          title="Interactive Workspace (R)"
         >
           <Terminal size={13} />
           <span>Workspace</span>
@@ -101,7 +101,7 @@ export default function TopHUD() {
               type="button"
               className={`hud-btn${state.activeTab === "/git/graph" ? " active" : ""}`}
               onClick={() => openFile("/git/graph")}
-              title="Open Interactive Git Graph"
+              title="Open Career Git Graph"
             >
               <GitCommit size={13} />
               <span className="hud-btn-label">Git</span>
@@ -121,7 +121,7 @@ export default function TopHUD() {
 
         <button
           type="button"
-          className={`hud-btn${shortcutsOpen ? " active" : ""}`}
+          className={`hud-btn hide-xs${shortcutsOpen ? " active" : ""}`}
           onClick={() => setState((p) => ({ ...p, shortcutsOpen: !p.shortcutsOpen }))}
           aria-label="Keyboard shortcuts"
           aria-expanded={shortcutsOpen}
@@ -172,7 +172,7 @@ export default function TopHUD() {
           <a
             href={`mailto:${pd.profile.email}`}
             className="hud-btn cta"
-            title="Email Komal Reddy"
+            title="Email me"
           >
             <Mail size={13} />
             <span className="hud-btn-label">Contact</span>

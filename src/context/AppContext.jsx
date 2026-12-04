@@ -17,8 +17,9 @@ const DEFAULT_STATE = {
   activeTab: "/README.md",
   recentFiles: ["/README.md"],
   activeGitBranch: "main",
-  selectedCommitHash: "sim-f9c12a",
-  selectedDiffId: "diff-dicom-event",
+  selectedCommitHash: "8f21a9c",
+  diffFromId: "devtron-intern",
+  diffToId: "appzoy",
   commandPaletteOpen: false,
   commandPaletteMode: "commands", // "commands" | "files"
   profileModalOpen: false,
@@ -49,10 +50,12 @@ function loadPersisted() {
           ? validTabs[0]
           : "/README.md",
       recentFiles: Array.isArray(parsed.recentFiles)
-        ? parsed.recentFiles.filter((p) => {
-            const n = getNode(p);
-            return n !== null && n !== "DIR";
-          }).slice(0, 6)
+        ? parsed.recentFiles
+            .filter((p) => {
+              const n = getNode(p);
+              return n !== null && n !== "DIR";
+            })
+            .slice(0, 6)
         : ["/README.md"],
     };
   } catch {

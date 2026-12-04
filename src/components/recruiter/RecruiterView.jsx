@@ -44,10 +44,8 @@ export default function RecruiterView() {
                 className="rv-avatar"
               />
               <div>
-                <h1 className="rv-name">{profile.name}</h1>
-                <div className="rv-role">
-                  {profile.role} at {profile.currentCompany}
-                </div>
+                <h1 className="rv-name">{profile.fullName}</h1>
+                <div className="rv-role">{profile.status}</div>
                 <div className="rv-location">
                   <MapPin size={13} />
                   <span>{profile.location}</span>
@@ -63,7 +61,7 @@ export default function RecruiterView() {
               onClick={() => setMode("workspace")}
             >
               <Terminal size={14} />
-              <span>Explore Interactive Workspace</span>
+              <span>Open Workspace</span>
             </button>
           </div>
 
@@ -112,7 +110,7 @@ export default function RecruiterView() {
       <div className="rv-container rv-body">
         {/* Core Focus */}
         <section className="rv-section">
-          <h2 className="rv-section-title">Core Engineering Focus</h2>
+          <h2 className="rv-section-title">What I Focus On</h2>
           <div className="rv-focus-grid">
             {profile.coreFocus.map((focus) => (
               <div key={focus.title} className="rv-focus-item">
@@ -123,7 +121,7 @@ export default function RecruiterView() {
           </div>
         </section>
 
-        {/* Experience */}
+        {/* Experience (Reverse Chronological) */}
         <section className="rv-section">
           <h2 className="rv-section-title">Experience</h2>
           <div className="rv-experience-list">
@@ -150,11 +148,26 @@ export default function RecruiterView() {
 
                 <p className="rv-career-summary">{exp.summary}</p>
 
-                <ul className="rv-contrib-list">
-                  {exp.contributions.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                {exp.contributionGroups ? (
+                  <div className="rv-contrib-groups">
+                    {exp.contributionGroups.map((group) => (
+                      <div key={group.area} className="rv-contrib-group">
+                        <div className="rv-contrib-area">{group.area}</div>
+                        <ul className="rv-contrib-list">
+                          {group.items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <ul className="rv-contrib-list">
+                    {exp.contributions.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
 
                 <div className="rv-tags">
                   {exp.techStack.map((tech) => (
@@ -234,7 +247,7 @@ export default function RecruiterView() {
                     onClick={() => openFile(`/projects/${p.id}.md`)}
                   >
                     <FolderGit2 size={12} />
-                    <span>Inspect Repo</span>
+                    <span>Open Repo View</span>
                   </button>
                 </div>
               </article>
@@ -301,17 +314,20 @@ export default function RecruiterView() {
         {/* Contact */}
         <section className="rv-section rv-contact-footer">
           <div>
-            <h2 className="rv-section-title" style={{ borderBottom: "none", marginBottom: "6px", paddingBottom: 0 }}>
+            <h2
+              className="rv-section-title"
+              style={{ borderBottom: "none", marginBottom: "6px", paddingBottom: 0 }}
+            >
               Contact
             </h2>
             <p className="rv-career-summary">
-              Available via email or LinkedIn for software engineering opportunities.
+              Feel free to reach out to me by email or LinkedIn.
             </p>
           </div>
           <div className="rv-links" style={{ marginTop: 0 }}>
             <a href={`mailto:${profile.email}`} className="rv-link primary">
               <Mail size={13} />
-              <span>Email Komal</span>
+              <span>Email Me</span>
             </a>
             <a
               href={profile.linkedin}

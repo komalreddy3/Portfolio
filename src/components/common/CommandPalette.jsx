@@ -86,14 +86,14 @@ export default function CommandPalette() {
       },
       {
         id: "contact-komal",
-        label: "Contact Komal",
+        label: "Contact Me",
         hint: "contact.md",
         icon: <Mail size={14} />,
         action: () => openFile("/contact.md"),
       },
       {
         id: "open-identity",
-        label: "View Developer Identity",
+        label: "Open My Profile",
         hint: "/etc/developer/identity",
         icon: <User size={14} />,
         action: () => setState((p) => ({ ...p, profileModalOpen: true })),

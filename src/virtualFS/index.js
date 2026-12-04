@@ -1,25 +1,28 @@
 // Virtual Filesystem - mirrors portfolioData and gitData as a navigable workspace tree
 import { portfolioData as pd } from "../data/portfolioData";
-import { gitBranches, gitCommits, simulatedGitStatus } from "../data/gitData";
+import { gitBranches, gitCommits } from "../data/gitData";
 
 const { profile, education, experience, projects, skillCategories } = pd;
+
+const EXPERIENCE_ORDER = experience.map((e) => `${e.id}.md`);
 
 function buildFS() {
   const files = {};
 
   files["/README.md"] = `# ${profile.name}
 
-${profile.role} · ${profile.location} · Currently at ${profile.currentCompany}
+${profile.role} · ${profile.location} · ${profile.status}
 
 ${profile.tagline}
 
-## Workspace Guide
-- **Explorer** (left): Browse \`experience/\`, \`projects/\`, \`profile/\`, and \`git/\`
-- **Git Graph**: Open \`/git/graph\` to inspect the simulated career commit graph, branches, and illustrative diffs
-- **Terminal** (bottom): Run \`help\`, \`git status\`, \`git log --graph --oneline\`, \`projects\`, \`whoami\`, or \`cat <file>\`
-- **Command Palette**: Press \`Ctrl+K\` for commands or \`Ctrl+P\` to jump to any file
+## How to Explore This Workspace
+- **Explorer** (left): Browse \`experience/\` (newest first), \`projects/\`, \`profile/\`, and \`git/\`.
+- **Git Graph**: Open \`/git/graph\` to explore my career timeline and project branches.
+- **Git Diff**: Open \`/git/diff\` to compare how my roles, skills, and projects evolved.
+- **Terminal** (bottom): Run \`help\`, \`git status\`, \`git log\`, \`projects\`, \`experience\`, or \`whoami\`.
+- **Command Palette**: Press \`Ctrl+K\` for quick commands or \`Ctrl+P\` to search files.
 
-## Quick Links
+## Links
 - [GitHub](${profile.github})
 - [LinkedIn](${profile.linkedin})
 - Email: \`${profile.email}\`
@@ -34,14 +37,14 @@ ${profile.tagline}
 - **Location**: ${profile.location}
 `;
 
-  files["/profile/about.md"] = `# About ${profile.name}
+  files["/profile/about.md"] = `# About Me
 
-**${profile.role}** · ${profile.location}  
-Current Role: Software Engineer at **${profile.currentCompany}**
+**${profile.name}** — ${profile.role}  
+${profile.location} · ${profile.status}
 
 ${profile.bio.join("\n\n")}
 
-## Technical Focus
+## Focus Areas
 ${profile.coreFocus.map((f) => `- **${f.title}**: ${f.desc}`).join("\n")}
 `;
 
@@ -73,15 +76,24 @@ ${education.coursework.map((c) => `- ${c}`).join("\n")}
 `;
 
   experience.forEach((exp) => {
-    files[`/experience/${exp.id}.md`] = `# ${exp.role}
-**${exp.company}** · ${exp.period} · ${exp.location}
+    const bodySections = exp.contributionGroups
+      ? exp.contributionGroups
+          .map(
+            (g) =>
+              `### ${g.area}\n${g.items.map((item) => `- ${item}`).join("\n")}`
+          )
+          .join("\n\n")
+      : exp.contributions.map((c) => `- ${c}`).join("\n");
+
+    files[`/experience/${exp.id}.md`] = `# ${exp.role} — ${exp.company}
+**${exp.period}** · ${exp.location}
 
 ${exp.summary}
 
-## Contributions
-${exp.contributions.map((c) => `- ${c}`).join("\n")}
+## Key Contributions
+${bodySections}
 
-## Tech Stack
+## Technologies
 ${exp.techStack.map((t) => `- ${t}`).join("\n")}
 `;
   });
@@ -108,42 +120,45 @@ ${proj.liveUrl ? `- Live Deployment: [${proj.liveUrl}](${proj.liveUrl})` : ""}
 `;
   });
 
-  // Simulated Git files (interactive views in EditorPanel + readable text in terminal)
+  // Career-inspired Git views
   files["/git/graph"] = "SPECIAL_VIEW:GIT_GRAPH";
   files["/git/diff"] = "SPECIAL_VIEW:GIT_DIFF";
 
   files["/git/log"] = [
-    "# Simulated Portfolio Git Log (Illustrative Timeline)",
-    "# Real repository histories are hosted on GitHub: https://github.com/komalreddy3",
+    "# Career & Project Git Log (Newest First)",
+    "# Career-inspired visualization based on my actual experience and projects.",
     "",
     ...gitCommits.map(
       (c) =>
-        `commit ${c.hash} (${c.branch})${c.isMerge ? " [merge]" : ""}\nAuthor: ${c.author}\nPeriod: ${c.period}\n\n    ${c.message}\n    ${c.summary}\n`
+        `commit ${c.hash} (${c.branch})${c.isMerge ? " [merge]" : ""}\nPeriod: ${c.period}\n\n    ${c.message}\n    ${c.summary}\n`
     ),
   ].join("\n");
 
   files["/git/branches"] = [
-    "# Simulated Git Branches",
+    "# Career & Project Branches",
     "",
     ...gitBranches.map(
       (b) =>
-        `${b.isDefault ? "*" : " "} ${b.name.padEnd(24)} ${b.head}  ${b.description}${
+        `${b.isDefault ? "*" : " "} ${b.name.padEnd(32)} ${b.head}  ${b.description}${
           b.realRepoUrl ? `\n    GitHub: ${b.realRepoUrl}` : ""
         }`
     ),
   ].join("\n");
 
   files["/git/status"] = [
-    `On branch ${simulatedGitStatus.branch} (simulated client-side workspace)`,
-    `Remote: ${simulatedGitStatus.remote} (${simulatedGitStatus.remoteUrl})`,
+    "On branch main",
     "",
-    "Changes staged for review:",
-    ...simulatedGitStatus.staged.map((f) => `  modified:   ${f.path} (${f.note})`),
+    "Portfolio status:",
+    `  Career milestones: ${experience.length} roles (+ education)`,
+    `  Projects: ${projects.length} repositories`,
+    `  Experience entries: ${experience.length}`,
     "",
-    "Tracked workspace files:",
-    ...simulatedGitStatus.unstaged.map((f) => `  modified:   ${f.path} (${f.note})`),
+    "Working tree: clean",
     "",
-    "Tip: Open /git/graph for the interactive commit graph or /git/diff for diffs.",
+    "Explore:",
+    "  /git/graph   Interactive career & project commit graph",
+    "  /git/diff    Compare career milestones and project evolution",
+    "  git log      View milestones in the terminal",
   ].join("\n");
 
   const dirs = new Set(["/", "/experience", "/projects", "/profile", "/git"]);
@@ -196,6 +211,12 @@ export function listDirectory(path) {
 
   return results.sort((a, b) => {
     if (a.isDir !== b.isDir) return a.isDir ? -1 : 1;
+    // Keep /experience in reverse chronological order
+    if (p === "/experience") {
+      const idxA = EXPERIENCE_ORDER.indexOf(a.name);
+      const idxB = EXPERIENCE_ORDER.indexOf(b.name);
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+    }
     return a.name.localeCompare(b.name);
   });
 }
@@ -204,11 +225,14 @@ export function resolvePath(cwd, target) {
   if (!target || target === "~") return "/";
   const cleaned = target.replace(/\/+$/, "") || "/";
   if (cleaned.startsWith("/")) return cleaned;
-  const parts = (cwd === "/" ? [] : cwd.split("/").filter(Boolean));
-  target.split("/").filter(Boolean).forEach((seg) => {
-    if (seg === "..") parts.pop();
-    else if (seg !== ".") parts.push(seg);
-  });
+  const parts = cwd === "/" ? [] : cwd.split("/").filter(Boolean);
+  target
+    .split("/")
+    .filter(Boolean)
+    .forEach((seg) => {
+      if (seg === "..") parts.pop();
+      else if (seg !== ".") parts.push(seg);
+    });
   return "/" + parts.join("/");
 }
 

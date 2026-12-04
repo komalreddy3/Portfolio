@@ -1348,13 +1348,60 @@ img {
   color: var(--text-muted);
 }
 
+.git-inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* Diff Viewer */
+.diff-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .diff-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
+  gap: 10px;
+}
+
+.diff-selectors {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.diff-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.diff-select-wrap select {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 5px 8px;
+  font-size: 0.76rem;
+  font-family: var(--font-sans);
+  max-width: 260px;
+}
+
+.diff-arrow-icon {
+  color: var(--text-faint);
+  flex-shrink: 0;
 }
 
 .diff-file-tabs {
@@ -2454,6 +2501,32 @@ img {
   line-height: 1.55;
 }
 
+.rv-contrib-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.rv-contrib-group {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.rv-contrib-area {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.rv-contrib-group .rv-contrib-list {
+  margin-top: 4px;
+}
+
 .rv-contrib-list {
   margin: 10px 0 0 18px;
   display: flex;
@@ -2674,6 +2747,10 @@ img {
   }
 }
 
+.explorer-mobile-backdrop {
+  display: none;
+}
+
 @media (max-width: 768px) {
   :root {
     --explorer-width: min(82vw, 300px);
@@ -2683,6 +2760,16 @@ img {
   }
   .workspace {
     position: relative;
+  }
+  .explorer-mobile-backdrop {
+    display: block;
+    position: fixed;
+    top: var(--hud-height);
+    bottom: var(--status-height);
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 90;
   }
   .explorer {
     position: fixed;
@@ -2700,7 +2787,26 @@ img {
     display: inline-flex;
   }
   .editor-content {
-    padding: 16px;
+    padding: 14px;
+  }
+  .editor-tab {
+    min-height: 36px;
+  }
+  .git-commit-list {
+    overflow-x: auto;
+  }
+  .git-period {
+    display: none;
+  }
+  .diff-select-wrap {
+    width: 100%;
+  }
+  .diff-select-wrap select {
+    flex: 1;
+    max-width: 100%;
+  }
+  .diff-arrow-icon {
+    display: none;
   }
   .status-bar-right, .status-muted, .status-sep {
     display: none;
@@ -2714,21 +2820,43 @@ img {
 }
 
 @media (max-width: 560px) {
-  .hud-btn-label, .mode-btn span {
+  .top-hud {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .hud-btn-label, .mode-btn span, .hide-xs {
     display: none;
   }
   .hud-btn {
-    padding: 0 7px;
+    padding: 0 8px;
+    min-width: 32px;
+    justify-content: center;
   }
   .hud-name {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
+  }
+  .identity-modal {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .identity-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .rv-identity {
     flex-direction: column;
     align-items: flex-start;
   }
+  .rv-section-head-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
   .terminal-quick-chips {
     display: none;
+  }
+  .terminal-input {
+    font-size: 16px;
   }
 }
 

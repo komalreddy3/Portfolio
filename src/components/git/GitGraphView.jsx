@@ -6,17 +6,19 @@ import {
   ExternalLink,
   FileDiff,
   ArrowUpRight,
+  FileText,
   Info,
 } from "lucide-react";
 import { useAppContext } from "../../context/AppContext";
-import { gitBranches, gitCommits, illustrativeDiffs } from "../../data/gitData";
+import { gitBranches, gitCommits, diffPresets } from "../../data/gitData";
 
 const LANE_ORDER = {
   main: 0,
-  "feat/appzoy-healthcare": 1,
-  "feat/devtron-k8s": 1,
-  "feat/portfolio-projects": 2,
-  "fix/persistence-and-cli": 2,
+  "career/appzoy": 0,
+  "projects/medical-imaging": 1,
+  "projects/healthcare-integrations": 2,
+  "career/devtron": 1,
+  "projects/personal-projects": 2,
 };
 
 function getBranchColor(branchName) {
@@ -33,11 +35,12 @@ export default function GitGraphView() {
     if (!activeBranch || activeBranch === "all" || activeBranch === "main") {
       return gitCommits;
     }
-    // Show commits on selected branch plus their immediate merge/base context
     return gitCommits.filter(
-      (c) => c.branch === activeBranch || c.parents.some((p) =>
-        gitCommits.find((pc) => pc.hash === p && pc.branch === activeBranch)
-      )
+      (c) =>
+        c.branch === activeBranch ||
+        c.parents.some((p) =>
+          gitCommits.find((pc) => pc.hash === p && pc.branch === activeBranch)
+        )
     );
   }, [activeBranch]);
 
@@ -46,26 +49,26 @@ export default function GitGraphView() {
     [selectedHash]
   );
 
-  const relatedDiff = useMemo(
-    () => illustrativeDiffs.find((d) => d.id === selectedCommit?.diffId) || illustrativeDiffs[0],
-    [selectedCommit]
-  );
-
   const selectCommit = (hash) => {
     setState((prev) => ({ ...prev, selectedCommitHash: hash }));
   };
 
-  const openDiffViewer = (diffId) => {
-    setState((prev) => ({ ...prev, selectedDiffId: diffId }));
+  const openDiffPreset = (presetId) => {
+    const preset = diffPresets.find((p) => p.id === presetId) || diffPresets[0];
+    setState((prev) => ({
+      ...prev,
+      diffFromId: preset.fromId,
+      diffToId: preset.toId,
+    }));
     openFile("/git/diff");
   };
 
   return (
-    <div className="git-view" role="region" aria-label="Interactive Git History">
+    <div className="git-view" role="region" aria-label="Career Git Graph">
       <div className="git-notice-banner">
         <Info size={14} />
         <span>
-          <strong>Simulated Portfolio Git Graph</strong> — Illustrative career &amp; project timeline inspired by Komal's engineering work.
+          <strong>My Career &amp; Project Timeline</strong> — A Git-style view of my work and projects (not a live repository log).
         </span>
         <a
           href="https://github.com/komalreddy3?tab=repositories"
@@ -73,23 +76,25 @@ export default function GitGraphView() {
           rel="noopener noreferrer"
           className="git-notice-link"
         >
-          <span>Real GitHub Repos</span>
+          <span>My GitHub</span>
           <ExternalLink size={12} />
         </a>
       </div>
 
       {/* Branch Explorer Bar */}
-      <div className="git-branch-bar" role="tablist" aria-label="Branch filter">
+      <div className="git-branch-bar" role="tablist" aria-label="Filter by branch">
         <button
+          type="button"
           className={`git-branch-pill${activeBranch === "all" ? " active" : ""}`}
           onClick={() => setState((p) => ({ ...p, activeGitBranch: "all" }))}
         >
           <GitBranch size={12} />
-          <span>all branches</span>
+          <span>all</span>
         </button>
         {gitBranches.map((branch) => (
           <button
             key={branch.name}
+            type="button"
             className={`git-branch-pill${activeBranch === branch.name ? " active" : ""}`}
             onClick={() =>
               setState((p) => ({
@@ -108,7 +113,7 @@ export default function GitGraphView() {
 
       <div className="git-split-layout">
         {/* Commit Graph List */}
-        <div className="git-commit-list" role="list" aria-label="Commit history">
+        <div className="git-commit-list" role="list" aria-label="Career milestones">
           {visibleCommits.map((commit, index) => {
             const lane = LANE_ORDER[commit.branch] ?? 0;
             const color = getBranchColor(commit.branch);
@@ -124,48 +129,43 @@ export default function GitGraphView() {
                 onClick={() => selectCommit(commit.hash)}
                 role="listitem"
               >
-                {/* SVG Graph Lane */}
                 <svg
                   className="git-lane-svg"
-                  width="64"
+                  width="56"
                   height="52"
-                  viewBox="0 0 64 52"
+                  viewBox="0 0 56 52"
                   aria-hidden="true"
                 >
-                  {/* Main vertical rail */}
                   <line
-                    x1="14"
+                    x1="12"
                     y1={hasPrev ? 0 : 26}
-                    x2="14"
+                    x2="12"
                     y2={hasNext ? 52 : 26}
                     stroke="var(--border-strong)"
                     strokeWidth="2"
                   />
-                  {/* Branch vertical rail when on lane > 0 */}
                   {lane > 0 && (
                     <line
-                      x1={14 + lane * 16}
+                      x1={12 + lane * 15}
                       y1={hasPrev ? 0 : 26}
-                      x2={14 + lane * 16}
+                      x2={12 + lane * 15}
                       y2={hasNext ? 52 : 26}
                       stroke={color}
                       strokeWidth="2"
                       strokeOpacity="0.55"
                     />
                   )}
-                  {/* Merge curve from parent lane to main lane */}
                   {commit.isMerge && (
                     <path
-                      d={`M ${14 + lane * 16} 26 C ${14 + lane * 16} 38, 30 42, 30 52`}
+                      d={`M ${12 + lane * 15} 26 C ${12 + lane * 15} 38, 27 42, 27 52`}
                       fill="none"
                       stroke={color}
                       strokeWidth="2"
-                      strokeOpacity="0.7"
+                      strokeOpacity="0.65"
                     />
                   )}
-                  {/* Commit node */}
                   <circle
-                    cx={14 + lane * 16}
+                    cx={12 + lane * 15}
                     cy="26"
                     r={commit.isMerge ? 6 : 5}
                     fill={isSelected ? color : "var(--surface)"}
@@ -176,7 +176,7 @@ export default function GitGraphView() {
 
                 <div className="git-commit-meta">
                   <div className="git-commit-top">
-                    <code className="git-hash">{commit.shortHash}</code>
+                    <code className="git-hash">{commit.hash}</code>
                     <span
                       className="git-branch-tag"
                       style={{ borderColor: color, color }}
@@ -198,20 +198,20 @@ export default function GitGraphView() {
           })}
         </div>
 
-        {/* Commit Inspector */}
-        <div className="git-inspector" aria-label="Commit details">
+        {/* Milestone Inspector */}
+        <div className="git-inspector" aria-label="Milestone details">
           <div className="git-inspector-header">
             <div className="git-inspector-title">
               <GitCommit size={15} />
-              <span>Commit Details</span>
-              <span className="git-sim-badge">SIMULATED</span>
+              <span>Milestone Details</span>
             </div>
             <button
+              type="button"
               className="editor-action-btn"
-              onClick={() => openDiffViewer(relatedDiff.id)}
+              onClick={() => openDiffPreset(selectedCommit.diffPresetId)}
             >
               <FileDiff size={13} />
-              <span>Open Diff Viewer</span>
+              <span>Compare in Diff</span>
             </button>
           </div>
 
@@ -220,7 +220,7 @@ export default function GitGraphView() {
 
           <dl className="git-detail-grid">
             <div>
-              <dt>Commit</dt>
+              <dt>Milestone ID</dt>
               <dd><code>{selectedCommit.hash}</code></dd>
             </div>
             <div>
@@ -228,22 +228,23 @@ export default function GitGraphView() {
               <dd><code>{selectedCommit.branch}</code></dd>
             </div>
             <div>
-              <dt>Author</dt>
-              <dd>{selectedCommit.author}</dd>
-            </div>
-            <div>
               <dt>Period</dt>
               <dd>{selectedCommit.period}</dd>
+            </div>
+            <div>
+              <dt>Related Entry</dt>
+              <dd><code>{selectedCommit.linkedFile}</code></dd>
             </div>
           </dl>
 
           {selectedCommit.parents.length > 0 && (
             <div className="git-parents">
-              <span className="git-sublabel">Parent Commits</span>
+              <span className="git-sublabel">Previous Milestones</span>
               <div className="git-parent-list">
                 {selectedCommit.parents.map((pHash) => (
                   <button
                     key={pHash}
+                    type="button"
                     className="git-parent-btn"
                     onClick={() => selectCommit(pHash)}
                   >
@@ -255,48 +256,29 @@ export default function GitGraphView() {
             </div>
           )}
 
-          <div className="git-files-changed">
-            <span className="git-sublabel">Associated Files</span>
-            <ul>
-              {selectedCommit.filesChanged.map((file) => (
-                <li key={file}>
-                  <code>{file}</code>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <div className="git-inspector-actions">
+            {selectedCommit.linkedFile && (
+              <button
+                type="button"
+                className="repo-btn primary"
+                onClick={() => openFile(selectedCommit.linkedFile)}
+              >
+                <FileText size={13} />
+                <span>{selectedCommit.linkedLabel || "Open Details"}</span>
+              </button>
+            )}
 
-          {selectedCommit.realRepoUrl && (
-            <a
-              href={selectedCommit.realRepoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="git-real-repo-link"
-            >
-              <span>View real commit history on GitHub</span>
-              <ExternalLink size={13} />
-            </a>
-          )}
-
-          {/* Inline Illustrative Diff Preview */}
-          <div className="git-inline-diff">
-            <div className="git-inline-diff-head">
-              <span>Illustrative Diff: <code>{relatedDiff.filePath}</code></span>
-              <span className="diff-stats">
-                <span className="diff-add-stat">+{relatedDiff.additions}</span>
-                <span className="diff-del-stat">-{relatedDiff.deletions}</span>
-              </span>
-            </div>
-            <div className="diff-code-block compact">
-              {relatedDiff.hunks[0].lines.slice(0, 7).map((line, i) => (
-                <div key={i} className={`diff-line ${line.type}`}>
-                  <span className="diff-gutter">
-                    {line.type === "add" ? "+" : line.type === "del" ? "-" : " "}
-                  </span>
-                  <code>{line.content}</code>
-                </div>
-              ))}
-            </div>
+            {selectedCommit.realRepoUrl && (
+              <a
+                href={selectedCommit.realRepoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="repo-btn"
+              >
+                <span>View GitHub Repos</span>
+                <ExternalLink size={12} />
+              </a>
+            )}
           </div>
         </div>
       </div>

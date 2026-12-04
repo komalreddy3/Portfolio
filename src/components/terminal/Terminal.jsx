@@ -15,9 +15,9 @@ import { listDirectory, resolvePath } from "../../virtualFS";
 import { gitBranches } from "../../data/gitData";
 
 const WELCOME = [
-  { text: "Komal Reddy · Interactive Engineering Workspace", type: "banner" },
+  { text: "Komal Reddy · Software Engineer Workspace", type: "banner" },
   {
-    text: "Client-side portfolio & simulated Git shell. Type 'help' to see commands, or click a quick command above.",
+    text: "Type 'help' for commands, or click a quick command above.",
     type: "muted",
   },
   { text: "", type: "" },

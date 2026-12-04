@@ -1,293 +1,294 @@
-// Client-side Simulated Git History & Illustrative Diffs
-// NOTE: This is an illustrative portfolio simulation inspired by Komal's real engineering work.
-// Real repository commit histories live on GitHub (linked directly on each branch/project).
+// Career-Inspired Simulated Git Data
+// Represents my professional journey and projects as a Git repository.
+// Note: This is a client-side career visualization, not a live repository history.
 
 export const gitBranches = [
   {
     name: "main",
     label: "main",
-    description: "Primary career & portfolio timeline integrating completed engineering milestones.",
+    description: "My overall career timeline from NIT Manipur through Devtron and AppZoy.",
     color: "var(--git-branch-main)",
-    head: "sim-f9c12a",
-    isDefault: true
+    head: "8f21a9c",
+    isDefault: true,
+    linkedFile: "/profile/about.md",
   },
   {
-    name: "feat/appzoy-healthcare",
-    label: "feat/appzoy-healthcare",
-    description: "Event-driven DICOM/Orthanc pipelines, HL7 V2 parsing, AI services, and Docker Swarm.",
+    name: "career/appzoy",
+    label: "career/appzoy",
+    description: "Software Engineer at AppZoy (Jul 2024 – Present).",
     color: "var(--git-branch-feat)",
-    head: "sim-e8b304",
-    realRepoUrl: null
+    head: "8f21a9c",
+    linkedFile: "/experience/appzoy.md",
   },
   {
-    name: "feat/devtron-k8s",
-    label: "feat/devtron-k8s",
-    description: "Go Kubernetes event watcher, NATS Pub-Sub communication, and Cobra CLI upgrades.",
-    color: "var(--git-branch-k8s)",
-    head: "sim-b4a910",
-    realRepoUrl: null
-  },
-  {
-    name: "fix/persistence-and-cli",
-    label: "fix/persistence-and-cli",
-    description: "Illustrative bug-fix workflow covering storage persistence and CLI validation.",
-    color: "var(--git-branch-fix)",
-    head: "sim-d72e19",
-    realRepoUrl: null
-  },
-  {
-    name: "feat/portfolio-projects",
-    label: "feat/portfolio-projects",
-    description: "Public repositories including Attendance-go, MRS1_PD, KeeperApp, and interactive web apps.",
+    name: "projects/medical-imaging",
+    label: "projects/medical-imaging",
+    description: "DICOM workflows with Orthanc, GCP Pub/Sub messaging, and Docker Swarm deployments.",
     color: "var(--git-branch-proj)",
-    head: "sim-c51d88",
-    realRepoUrl: "https://github.com/komalreddy3?tab=repositories"
-  }
+    head: "6b12d4e",
+    linkedFile: "/experience/appzoy.md",
+  },
+  {
+    name: "projects/healthcare-integrations",
+    label: "projects/healthcare-integrations",
+    description: "HL7 V2 support for HMS and LIS integrations, plus dedicated AI service integrations.",
+    color: "var(--git-branch-fix)",
+    head: "4a92e1b",
+    linkedFile: "/experience/appzoy.md",
+  },
+  {
+    name: "career/devtron",
+    label: "career/devtron",
+    description: "SDE and SDE Intern at Devtron Inc. (Jan 2024 – Jun 2024).",
+    color: "var(--git-branch-k8s)",
+    head: "3d84b10",
+    linkedFile: "/experience/devtron-sde.md",
+  },
+  {
+    name: "projects/personal-projects",
+    label: "projects/personal-projects",
+    description: "My public repositories: Attendance-go, MRS1_PD, and SimonGame.",
+    color: "var(--git-branch-proj)",
+    head: "5e19a02",
+    realRepoUrl: "https://github.com/komalreddy3?tab=repositories",
+    linkedFile: "/projects/attendance-go.md",
+  },
 ];
 
+// Newest first (default git log order)
 export const gitCommits = [
   {
-    hash: "sim-f9c12a",
-    shortHash: "sim-f9c12",
-    branch: "main",
-    parents: ["sim-e8b304", "sim-c51d88"],
+    hash: "8f21a9c",
+    branch: "career/appzoy",
+    parents: ["6b12d4e", "4a92e1b"],
     isMerge: true,
-    message: "merge: integrate healthcare platform work and public portfolio repositories",
-    author: "Komal Reddy <workwithkomalreddy@gmail.com>",
+    message: "Started working on medical imaging systems at AppZoy",
     period: "Jul 2024 – Present",
     summary:
-      "Simulated milestone representing current full-stack and event-driven systems work at AppZoy alongside public GitHub projects.",
-    filesChanged: ["experience/appzoy.md", "projects/attendance-go.md", "README.md"],
-    diffId: "diff-dicom-event"
+      "I joined AppZoy as a Software Engineer, working on medical imaging systems, backend services, healthcare integrations, and containerized deployments.",
+    linkedFile: "/experience/appzoy.md",
+    linkedLabel: "Open AppZoy Experience",
+    diffPresetId: "career-progression",
   },
   {
-    hash: "sim-e8b304",
-    shortHash: "sim-e8b30",
-    branch: "feat/appzoy-healthcare",
-    parents: ["sim-d72e19", "sim-a39f02"],
-    isMerge: true,
-    message: "feat(appzoy): event-driven DICOM/Orthanc pipeline with NATS, HL7 V2 & Docker Swarm",
-    author: "Komal Reddy <workwithkomalreddy@gmail.com>",
+    hash: "6b12d4e",
+    branch: "projects/medical-imaging",
+    parents: ["2d71c8f"],
+    isMerge: false,
+    message: "Contributed to Orthanc-based DICOM workflows",
     period: "Jul 2024 – Present",
     summary:
-      "Inspired by production work at AppZoy: DICOM event routing with Orthanc, HL7 V2 parsing, dedicated OpenAI service, and Docker Swarm secret management.",
-    filesChanged: ["services/dicom-router.js", "deploy/swarm-stack.yml"],
-    diffId: "diff-dicom-event"
+      "I contributed to DICOM processing workflows with Orthanc and debugged medical imaging data pipelines.",
+    linkedFile: "/experience/appzoy.md",
+    linkedLabel: "Open AppZoy Experience",
+    diffPresetId: "tech-focus",
   },
   {
-    hash: "sim-d72e19",
-    shortHash: "sim-d72e1",
-    branch: "fix/persistence-and-cli",
-    parents: ["sim-a39f02"],
+    hash: "2d71c8f",
+    branch: "projects/medical-imaging",
+    parents: ["9c31f5a"],
     isMerge: false,
-    message: "fix(storage): harden containerized persistence volume & secret configuration",
-    author: "Komal Reddy <workwithkomalreddy@gmail.com>",
-    period: "2024",
+    message: "Contributed to GCP Pub/Sub integrations",
+    period: "Jul 2024 – Present",
     summary:
-      "Illustrative bug-fix commit showing how container persistence and secret mounts are stabilized in Swarm deployments.",
-    filesChanged: ["deploy/swarm-stack.yml"],
-    diffId: "diff-swarm-persistence"
+      "I contributed to messaging and event communication across services using Google Cloud Pub/Sub.",
+    linkedFile: "/experience/appzoy.md",
+    linkedLabel: "Open AppZoy Experience",
+    diffPresetId: "tech-focus",
   },
   {
-    hash: "sim-a39f02",
-    shortHash: "sim-a39f0",
-    branch: "feat/appzoy-healthcare",
-    parents: ["sim-91c40e"],
+    hash: "9c31f5a",
+    branch: "projects/medical-imaging",
+    parents: ["3d84b10"],
     isMerge: false,
-    message: "feat(hl7): add HL7 V2 message parser for HMS and LIS integration",
-    author: "Komal Reddy <workwithkomalreddy@gmail.com>",
-    period: "Jul 2024",
+    message: "Worked on Docker Swarm deployments and debugging docs",
+    period: "Jul 2024 – Present",
     summary:
-      "Illustrative commit representing HL7 V2 healthcare messaging integration between Hospital Management Systems and LIS.",
-    filesChanged: ["parsers/hl7-v2.js"],
-    diffId: "diff-dicom-event"
+      "I contributed to containerizing and deploying system components with Docker Swarm, debugging service issues, and maintaining technical documentation.",
+    linkedFile: "/experience/appzoy.md",
+    linkedLabel: "Open AppZoy Experience",
+    diffPresetId: "tech-focus",
   },
   {
-    hash: "sim-c51d88",
-    shortHash: "sim-c51d8",
-    branch: "feat/portfolio-projects",
-    parents: ["sim-91c40e"],
+    hash: "4a92e1b",
+    branch: "projects/healthcare-integrations",
+    parents: ["3d84b10"],
     isMerge: false,
-    message: "feat(projects): Attendance-go microservice, MRS1_PD recommender & React apps",
-    author: "Komal Reddy <workwithkomalreddy@gmail.com>",
-    period: "2023 – 2024",
+    message: "Worked on HL7 V2 support for HMS and LIS and AI integrations",
+    period: "Jul 2024 – Present",
     summary:
-      "Represents Komal's public GitHub repositories. Click the GitHub link below to view real commit history.",
-    filesChanged: ["projects/attendance-go.md", "projects/mrs.md", "projects/keeper-app.md"],
-    realRepoUrl: "https://github.com/komalreddy3/Attendance-go/commits",
-    diffId: "diff-attendance-go"
+      "I worked on HL7 V2 support for HMS and LIS integrations and contributed to integrating AI capabilities through dedicated service integrations and OpenAI APIs.",
+    linkedFile: "/experience/appzoy.md",
+    linkedLabel: "Open AppZoy Experience",
+    diffPresetId: "career-progression",
   },
   {
-    hash: "sim-91c40e",
-    shortHash: "sim-91c40",
-    branch: "main",
-    parents: ["sim-b4a910", "sim-70e211"],
+    hash: "3d84b10",
+    branch: "career/devtron",
+    parents: ["7c41e22"],
     isMerge: true,
-    message: "merge: complete Devtron SDE & Intern Kubernetes engineering track",
-    author: "Komal Reddy <workwithkomalreddy@gmail.com>",
+    message: "Worked on Kubernetes auto-remediation and NATS Pub-Sub in Go at Devtron",
     period: "Jun 2024",
     summary:
-      "Merges Kubernetes auto-remediation, NATS Pub-Sub orchestration, and Cobra CLI enhancements from Devtron Inc.",
-    filesChanged: ["experience/devtron-sde.md", "experience/devtron-intern.md"],
-    diffId: "diff-k8s-watcher"
+      "As an SDE at Devtron Inc., I contributed to an auto-remediation watcher in Go and NATS Pub-Sub communication between orchestrator and notifier services.",
+    linkedFile: "/experience/devtron-sde.md",
+    linkedLabel: "Open Devtron SDE Experience",
+    diffPresetId: "devtron-growth",
   },
   {
-    hash: "sim-b4a910",
-    shortHash: "sim-b4a91",
-    branch: "feat/devtron-k8s",
-    parents: ["sim-52d004"],
+    hash: "7c41e22",
+    branch: "career/devtron",
+    parents: ["5e19a02"],
     isMerge: false,
-    message: "feat(devtron): Go Kubernetes event watcher & NATS Pub-Sub auto-remediation",
-    author: "Komal Reddy <workwithkomalreddy@gmail.com>",
-    period: "Jun 2024",
-    summary:
-      "Inspired by SDE work at Devtron Inc.: monitoring cluster events in Go and decoupling orchestrator/notifier via NATS.",
-    filesChanged: ["pkg/watcher/reconcile.go", "pkg/pubsub/nats.go"],
-    diffId: "diff-k8s-watcher"
-  },
-  {
-    hash: "sim-52d004",
-    shortHash: "sim-52d00",
-    branch: "feat/devtron-k8s",
-    parents: ["sim-70e211"],
-    isMerge: false,
-    message: "feat(cli): add update, delete, and notification commands to Devtron Cobra CLI",
-    author: "Komal Reddy <workwithkomalreddy@gmail.com>",
+    message: "Upgraded Devtron Cobra CLI commands as SDE Intern",
     period: "Jan 2024 – May 2024",
     summary:
-      "Inspired by SDE Internship at Devtron Inc.: extending the open-source Kubernetes CLI with new management commands.",
-    filesChanged: ["cmd/notification.go", "cmd/update.go"],
-    diffId: "diff-k8s-watcher"
+      "As an SDE Intern at Devtron Inc., I added update, deletion, and notification commands to the Go CLI and worked with Linux and Kubernetes clusters.",
+    linkedFile: "/experience/devtron-intern.md",
+    linkedLabel: "Open Devtron Intern Experience",
+    diffPresetId: "devtron-growth",
   },
   {
-    hash: "sim-70e211",
-    shortHash: "sim-70e21",
+    hash: "5e19a02",
+    branch: "projects/personal-projects",
+    parents: ["1a08f3d"],
+    isMerge: false,
+    message: "Built Attendance-go, Movie Recommendation System, and Simon Game",
+    period: "2023 – 2024",
+    summary:
+      "I built backend, machine learning, and frontend projects available on my GitHub.",
+    linkedFile: "/projects/attendance-go.md",
+    linkedLabel: "Open Attendance-go Repo",
+    realRepoUrl: "https://github.com/komalreddy3?tab=repositories",
+    diffPresetId: "project-evolution",
+  },
+  {
+    hash: "1a08f3d",
     branch: "main",
     parents: [],
     isMerge: false,
-    message: "init: B.Tech CSE at NIT Manipur (9.43 CPI · Institute & Chairman's Gold Medals)",
-    author: "Komal Reddy <workwithkomalreddy@gmail.com>",
+    message: "Completed B.Tech in CSE at NIT Manipur (9.43 CPI · Gold Medals)",
     period: "2020 – 2024",
     summary:
-      "Foundational computer science degree covering Data Structures, Algorithms, OS, DBMS, Computer Networks, and C/C++.",
-    filesChanged: ["profile/education.md", "profile/about.md"],
-    diffId: "diff-attendance-go"
-  }
+      "I graduated in Computer Science and Engineering from NIT Manipur with a 9.43 CPI and received the Institute Gold Medal and Chairman's Gold Medal.",
+    linkedFile: "/profile/education.md",
+    linkedLabel: "Open Education",
+    diffPresetId: "career-progression",
+  },
 ];
 
-export const illustrativeDiffs = [
+// Milestones for interactive Career & Project Diff comparison
+export const careerMilestones = [
   {
-    id: "diff-dicom-event",
-    title: "Event-Driven DICOM Study Routing (Illustrative Example)",
-    filePath: "services/dicom-router.js",
-    language: "javascript",
-    note: "Illustrative example inspired by event-driven Orthanc/NATS workflows — not a real production commit.",
-    additions: 6,
-    deletions: 2,
-    hunks: [
-      {
-        header: "@@ -14,9 +14,13 @@ async function handleOrthancEvent(event) {",
-        lines: [
-          { type: "context", oldLine: 14, newLine: 14, content: "  const { studyInstanceUid, eventType } = event;" },
-          { type: "del", oldLine: 15, newLine: null, content: "  const instanceNumber = requiredValue;" },
-          { type: "add", oldLine: null, newLine: 15, content: "  const instanceNumber = event.instanceNumber ?? null;" },
-          { type: "context", oldLine: 16, newLine: 16, content: "  if (!studyInstanceUid) return;" },
-          { type: "del", oldLine: 17, newLine: null, content: "  await processStudySync(studyInstanceUid);" },
-          { type: "add", oldLine: null, newLine: 17, content: "  await natsClient.publish('dicom.study.ready', {" },
-          { type: "add", oldLine: null, newLine: 18, content: "    studyInstanceUid," },
-          { type: "add", oldLine: null, newLine: 19, content: "    instanceNumber," },
-          { type: "add", oldLine: null, newLine: 20, content: "    eventType," },
-          { type: "add", oldLine: null, newLine: 21, content: "  });" },
-          { type: "context", oldLine: 18, newLine: 22, content: "}" }
-        ]
-      }
-    ]
+    id: "nit-manipur",
+    label: "NIT Manipur (B.Tech CSE · 2020–2024)",
+    role: "Computer Science Student",
+    focus: "Core CS fundamentals, algorithms, and early web/ML projects",
+    technologies: ["C", "C++", "Data Structures", "Algorithms", "OS", "DBMS", "Computer Networks"],
+    responsibilities: [
+      "Completed B.Tech in Computer Science and Engineering with 9.43 CPI",
+      "Received Institute Gold Medal and Chairman's Gold Medal",
+      "Built foundational projects in Python, React, and Go",
+    ],
   },
   {
-    id: "diff-k8s-watcher",
-    title: "Kubernetes Event Watcher & NATS Publish (Illustrative Example)",
-    filePath: "pkg/watcher/reconcile.go",
-    language: "go",
-    note: "Illustrative Go snippet inspired by Kubernetes event watching & NATS pub-sub work — not actual Devtron source.",
-    additions: 5,
-    deletions: 2,
-    hunks: [
-      {
-        header: "@@ -28,8 +28,11 @@ func (w *PodWatcher) OnUpdate(pod *v1.Pod) {",
-        lines: [
-          { type: "context", oldLine: 28, newLine: 28, content: "  if pod.Status.Phase == v1.PodRunning {" },
-          { type: "context", oldLine: 29, newLine: 29, content: "      return" },
-          { type: "context", oldLine: 30, newLine: 30, content: "  }" },
-          { type: "del", oldLine: 31, newLine: null, content: "  log.Printf(\"pod unhealthy: %s\", pod.Name)" },
-          { type: "del", oldLine: 32, newLine: null, content: "  w.remediateSync(pod)" },
-          { type: "add", oldLine: null, newLine: 31, content: "  evt := RemediationEvent{Namespace: pod.Namespace, Pod: pod.Name}" },
-          { type: "add", oldLine: null, newLine: 32, content: "  if err := w.nats.Publish(\"k8s.remediate\", evt); err != nil {" },
-          { type: "add", oldLine: null, newLine: 33, content: "      w.logger.Errorw(\"failed to publish remediation event\", \"err\", err)" },
-          { type: "add", oldLine: null, newLine: 34, content: "  }" },
-          { type: "context", oldLine: 33, newLine: 35, content: "}" }
-        ]
-      }
-    ]
+    id: "devtron-intern",
+    label: "Devtron Inc. (SDE Intern · Jan–May 2024)",
+    role: "SDE Intern",
+    focus: "CLI development in Go, Linux systems, and Git workflows",
+    technologies: ["Go", "Cobra CLI", "Kubernetes", "Linux", "Git"],
+    responsibilities: [
+      "Added update, deletion, and notification commands to Devtron's Cobra CLI",
+      "Tested CLI integrations against Kubernetes clusters",
+      "Worked with Linux permissions, processes, and Git rebasing",
+    ],
   },
   {
-    id: "diff-swarm-persistence",
-    title: "Docker Swarm Volume & Secret Config (Illustrative Example)",
-    filePath: "deploy/swarm-stack.yml",
-    language: "yaml",
-    note: "Illustrative Docker Swarm configuration demonstrating named volume persistence and secret mounting.",
-    additions: 5,
-    deletions: 1,
-    hunks: [
-      {
-        header: "@@ -8,6 +8,10 @@ services:",
-        lines: [
-          { type: "context", oldLine: 8, newLine: 8, content: "  orthanc:" },
-          { type: "context", oldLine: 9, newLine: 9, content: "    image: orthancteam/orthanc:latest" },
-          { type: "del", oldLine: 10, newLine: null, content: "    # ephemeral container storage" },
-          { type: "add", oldLine: null, newLine: 10, content: "    volumes:" },
-          { type: "add", oldLine: null, newLine: 11, content: "      - orthanc_db:/var/lib/orthanc/db" },
-          { type: "add", oldLine: null, newLine: 12, content: "    secrets:" },
-          { type: "add", oldLine: null, newLine: 13, content: "      - dicom_service_token" },
-          { type: "context", oldLine: 11, newLine: 14, content: "    deploy:" },
-          { type: "context", oldLine: 12, newLine: 15, content: "      restart_policy:" }
-        ]
-      }
-    ]
+    id: "devtron-sde",
+    label: "Devtron Inc. (SDE · Jun 2024)",
+    role: "Software Development Engineer",
+    focus: "Kubernetes event watching, auto-remediation, and NATS Pub-Sub",
+    technologies: ["Go", "Kubernetes", "Helm", "NATS Pub-Sub", "Linux"],
+    responsibilities: [
+      "Contributed to an auto-remediation system in Go using a Kubernetes event watcher",
+      "Worked on NATS Pub-Sub communication between orchestrator and notifier services",
+      "Worked with Kubernetes pods, services, networking, and documentation",
+    ],
   },
   {
-    id: "diff-attendance-go",
-    title: "Attendance-go Router & Wire DI (Illustrative Example)",
-    filePath: "internal/router/routes.go",
-    language: "go",
-    note: "Illustrative snippet reflecting Attendance-go's Gorilla Mux + JWT middleware setup. See GitHub for actual code.",
-    additions: 4,
-    deletions: 1,
-    hunks: [
-      {
-        header: "@@ -10,5 +10,8 @@ func RegisterRoutes(r *mux.Router, h *AttendanceHandler) {",
-        lines: [
-          { type: "context", oldLine: 10, newLine: 10, content: "  api := r.PathPrefix(\"/api/v1\").Subrouter()" },
-          { type: "del", oldLine: 11, newLine: null, content: "  api.HandleFunc(\"/attendance\", h.MarkAttendance).Methods(\"POST\")" },
-          { type: "add", oldLine: null, newLine: 11, content: "  protected := api.PathPrefix(\"\").Subrouter()" },
-          { type: "add", oldLine: null, newLine: 12, content: "  protected.Use(middleware.JWTAuth)" },
-          { type: "add", oldLine: null, newLine: 13, content: "  protected.HandleFunc(\"/attendance\", h.MarkAttendance).Methods(\"POST\")" },
-          { type: "add", oldLine: null, newLine: 14, content: "  protected.HandleFunc(\"/attendance\", h.GetSummary).Methods(\"GET\")" },
-          { type: "context", oldLine: 12, newLine: 15, content: "}" }
-        ]
-      }
-    ]
-  }
+    id: "appzoy",
+    label: "AppZoy (Software Engineer · Jul 2024–Present)",
+    role: "Software Engineer",
+    focus: "Backend engineering, medical imaging systems, healthcare integrations, and cloud infrastructure",
+    technologies: [
+      "Node.js",
+      "Python",
+      "React",
+      "Docker Swarm",
+      "DICOM",
+      "Orthanc",
+      "OHIF",
+      "HL7 V2",
+      "GCP Pub/Sub",
+      "OpenAI APIs",
+    ],
+    responsibilities: [
+      "Contributed to DICOM processing workflows involving Orthanc",
+      "Contributed to messaging and event communication using GCP Pub/Sub",
+      "Worked on HL7 V2 support for HMS and LIS integrations",
+      "Contributed to dedicated AI service integrations using OpenAI APIs",
+      "Contributed to containerizing and deploying components with Docker Swarm",
+      "Debugged cross-service issues and wrote technical documentation",
+    ],
+  },
+  {
+    id: "proj-simon",
+    label: "Project: Simon Game (Frontend)",
+    role: "Frontend App (React)",
+    focus: "Client-side state management and browser audio cues",
+    technologies: ["React.js", "JavaScript", "HTML5", "CSS3", "React Hooks"],
+    responsibilities: [
+      "Built random sequence generation with progressive difficulty",
+      "Synchronized visual highlights and audio cues",
+    ],
+  },
+  {
+    id: "proj-attendance",
+    label: "Project: Attendance-go (Backend & K8s)",
+    role: "Backend Microservice (Go)",
+    focus: "REST APIs, PostgreSQL persistence, JWT auth, and container deployment",
+    technologies: ["Go", "Docker", "Kubernetes", "PostgreSQL", "JWT", "Wire", "Mux Router", "Go-PG"],
+    responsibilities: [
+      "Built REST endpoints with Gorilla Mux and dependency injection via Wire",
+      "Added JWT authentication and PostgreSQL persistence using Go-PG",
+      "Configured Docker and Kubernetes deployment manifests",
+    ],
+  },
 ];
 
-export const simulatedGitStatus = {
-  branch: "main",
-  remote: "origin/main",
-  remoteUrl: "https://github.com/komalreddy3/Portfolio.git",
-  staged: [
-    { status: "M", path: "experience/appzoy.md", note: "active role" }
-  ],
-  unstaged: [
-    { status: "M", path: "projects/attendance-go.md", note: "repository view" }
-  ],
-  untracked: []
-};
+export const diffPresets = [
+  {
+    id: "career-progression",
+    label: "Intern → Software Engineer",
+    fromId: "devtron-intern",
+    toId: "appzoy",
+  },
+  {
+    id: "tech-focus",
+    label: "CS Foundation → Backend & Cloud",
+    fromId: "nit-manipur",
+    toId: "appzoy",
+  },
+  {
+    id: "devtron-growth",
+    label: "Devtron: Intern → SDE",
+    fromId: "devtron-intern",
+    toId: "devtron-sde",
+  },
+  {
+    id: "project-evolution",
+    label: "Projects: Frontend → Go Backend",
+    fromId: "proj-simon",
+    toId: "proj-attendance",
+  },
+];
