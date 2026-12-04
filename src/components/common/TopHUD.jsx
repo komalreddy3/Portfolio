@@ -1,161 +1,181 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import {
+  Terminal,
+  Briefcase,
+  Folder,
+  GitCommit,
+  Sun,
+  Moon,
+  Keyboard,
+  Command,
+  Mail,
+} from "lucide-react";
 import { useAppContext } from "../../context/AppContext";
-import { challenges } from "../../data/challenges";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMoon, faSun, faEnvelope, faFolder, faFileAlt, faTerminal, faBriefcase, faKeyboard } from "@fortawesome/free-solid-svg-icons";
+import { portfolioData as pd } from "../../data/portfolioData";
+import { assetUrl } from "../../utils/assets";
 
 export default function TopHUD() {
-  const { state, setState, toggleDarkMode, setMode } = useAppContext();
-  const [shortcutsOpen, setShortcutsOpen] = useState(false);
-  const { mode, darkMode, explorerOpen, editorOpen, editorFile } = state;
-  const maxChallengeXp = challenges.reduce((total, challenge) => total + challenge.xpReward, 0);
-  const earnedChallengeXp = challenges.reduce(
-    (total, challenge) => total + (state.completedChallenges?.[challenge.id] ? challenge.xpReward : 0),
-    0
-  );
-
-  useEffect(() => {
-    const handleShortcutGuideKey = (event) => {
-      const targetTag = event.target?.tagName?.toLowerCase();
-      if (targetTag === "input" || targetTag === "textarea" || event.target?.isContentEditable) return;
-
-      if (event.key === "?") {
-        event.preventDefault();
-        setShortcutsOpen((isOpen) => !isOpen);
-      } else if (event.key === "Escape") {
-        setShortcutsOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleShortcutGuideKey);
-    return () => window.removeEventListener("keydown", handleShortcutGuideKey);
-  }, []);
+  const { state, setState, toggleDarkMode, setMode, openFile } = useAppContext();
+  const { mode, darkMode, explorerOpen, terminalOpen, shortcutsOpen } = state;
 
   return (
     <header className="top-hud" role="banner">
-      {/* Brand */}
-      <div className="hud-brand">
-        <div className="hud-logo" aria-hidden="true">KR</div>
-        <div>
-          <div className="hud-name">Komal Reddy</div>
-          <div className="hud-role">Full-Stack Engineer</div>
-        </div>
-      </div>
+      {/* Left: Profile Avatar & Identity Trigger */}
+      <button
+        type="button"
+        className="hud-brand-btn"
+        onClick={() => setState((p) => ({ ...p, profileModalOpen: true }))}
+        title="Open developer identity (/etc/developer/identity)"
+        aria-label="Open developer identity modal"
+      >
+        <img
+          src={assetUrl(pd.profile.avatar)}
+          alt={pd.profile.displayName}
+          className="hud-avatar"
+        />
+        <span className="hud-brand-text">
+          <span className="hud-name">{pd.profile.displayName}</span>
+          <span className="hud-role">{pd.profile.role}</span>
+        </span>
+      </button>
 
-      {/* Mode toggle (center) */}
+      {/* Center: Workspace / Recruiter Mode Toggle */}
       <div className="mode-pill" role="tablist" aria-label="View mode">
         <button
-          className={`mode-btn${mode === "game" ? " active" : ""}`}
-          onClick={() => setMode("game")}
+          type="button"
+          className={`mode-btn${mode === "workspace" ? " active" : ""}`}
+          onClick={() => setMode("workspace")}
           role="tab"
-          aria-selected={mode === "game"}
-          title="Interactive workspace mode (press R)"
-          style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+          aria-selected={mode === "workspace"}
+          title="Interactive Developer Workspace (R)"
         >
-          <FontAwesomeIcon icon={faTerminal} style={{ fontSize: "0.74rem" }} />
+          <Terminal size={13} />
           <span>Workspace</span>
         </button>
         <button
+          type="button"
           className={`mode-btn${mode === "recruiter" ? " active" : ""}`}
           onClick={() => setMode("recruiter")}
           role="tab"
           aria-selected={mode === "recruiter"}
-          title="Recruiter executive view (press R)"
-          style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+          title="Recruiter Summary View (R)"
         >
-          <FontAwesomeIcon icon={faBriefcase} style={{ fontSize: "0.74rem" }} />
+          <Briefcase size={13} />
           <span>Recruiter</span>
         </button>
       </div>
 
-      {/* Controls */}
+      {/* Right: Workspace & Global Controls */}
       <div className="hud-controls">
         <button
-          className={`hud-btn shortcuts-trigger${shortcutsOpen ? " active" : ""}`}
-          onClick={() => setShortcutsOpen((isOpen) => !isOpen)}
+          type="button"
+          className="hud-btn palette-trigger"
+          onClick={() =>
+            setState((p) => ({
+              ...p,
+              commandPaletteOpen: true,
+              commandPaletteMode: "commands",
+            }))
+          }
+          title="Command Palette (Ctrl+K)"
+          aria-label="Open command palette"
+        >
+          <Command size={13} />
+          <span className="hud-btn-label">Search</span>
+          <kbd className="hud-kbd">Ctrl+K</kbd>
+        </button>
+
+        {mode === "workspace" && (
+          <>
+            <button
+              type="button"
+              className={`hud-btn${explorerOpen ? " active" : ""}`}
+              onClick={() => setState((p) => ({ ...p, explorerOpen: !p.explorerOpen }))}
+              title="Toggle Explorer (Ctrl+E)"
+              aria-pressed={explorerOpen}
+            >
+              <Folder size={13} />
+              <span className="hud-btn-label">Explorer</span>
+            </button>
+            <button
+              type="button"
+              className={`hud-btn${state.activeTab === "/git/graph" ? " active" : ""}`}
+              onClick={() => openFile("/git/graph")}
+              title="Open Interactive Git Graph"
+            >
+              <GitCommit size={13} />
+              <span className="hud-btn-label">Git</span>
+            </button>
+            <button
+              type="button"
+              className={`hud-btn${terminalOpen ? " active" : ""}`}
+              onClick={() => setState((p) => ({ ...p, terminalOpen: !p.terminalOpen }))}
+              title="Toggle Terminal (Ctrl+`)"
+              aria-pressed={terminalOpen}
+            >
+              <Terminal size={13} />
+              <span className="hud-btn-label">Terminal</span>
+            </button>
+          </>
+        )}
+
+        <button
+          type="button"
+          className={`hud-btn${shortcutsOpen ? " active" : ""}`}
+          onClick={() => setState((p) => ({ ...p, shortcutsOpen: !p.shortcutsOpen }))}
           aria-label="Keyboard shortcuts"
           aria-expanded={shortcutsOpen}
           aria-haspopup="dialog"
           title="Keyboard shortcuts (?)"
         >
-          <FontAwesomeIcon icon={faKeyboard} style={{ fontSize: "0.76rem" }} />
-          <span>Keys</span>
+          <Keyboard size={13} />
         </button>
+
         {shortcutsOpen && (
           <div className="shortcut-popover" role="dialog" aria-label="Keyboard shortcuts">
             <div className="shortcut-popover-heading">
-              <strong>Keyboard shortcuts</strong>
-              <button className="shortcut-close" onClick={() => setShortcutsOpen(false)} aria-label="Close shortcuts">×</button>
+              <strong>Keyboard Shortcuts</strong>
+              <button
+                type="button"
+                className="shortcut-close"
+                onClick={() => setState((p) => ({ ...p, shortcutsOpen: false }))}
+                aria-label="Close shortcuts"
+              >
+                ×
+              </button>
             </div>
             <div className="shortcut-list">
+              <div><kbd>Ctrl</kbd><kbd>K</kbd><span>Command Palette</span></div>
+              <div><kbd>Ctrl</kbd><kbd>P</kbd><span>Quick File Search</span></div>
+              <div><kbd>Ctrl</kbd><kbd>`</kbd><span>Toggle Terminal</span></div>
+              <div><kbd>Ctrl</kbd><kbd>W</kbd><span>Close Active Tab</span></div>
+              <div><kbd>Ctrl</kbd><kbd>E</kbd><span>Toggle Explorer</span></div>
               <div><kbd>R</kbd><span>Switch Workspace / Recruiter</span></div>
-              <div><kbd>T</kbd><span>Switch light / dark theme</span></div>
-              <div><kbd>Ctrl</kbd><kbd>E</kbd><span>Show / hide Explorer</span></div>
-              <div><kbd>Ctrl</kbd><kbd>O</kbd><span>Show / hide Editor (when a file is open)</span></div>
-              <div><kbd>Ctrl</kbd><kbd>L</kbd><span>Clear Terminal (when typing)</span></div>
-              <div><kbd>Esc</kbd><span>Close a dialog or Editor (when not typing)</span></div>
-              <div><kbd>?</kbd><span>Show / hide this guide</span></div>
+              <div><kbd>T</kbd><span>Toggle Light / Dark Theme</span></div>
+              <div><kbd>Esc</kbd><span>Close Modal / Palette</span></div>
             </div>
           </div>
         )}
-        <div
-          className="hud-xp"
-          title="Total XP includes achievements; challenge XP is tracked separately"
-          aria-label={`${state.xp} total XP. ${earnedChallengeXp} of ${maxChallengeXp} challenge XP earned.`}
-        >
-          <span className="hud-xp-metric">
-            <span className="hud-xp-label">Total XP</span>
-            <strong>{state.xp}</strong>
-          </span>
-          <span className="hud-xp-metric">
-            <span className="hud-xp-label">Challenges</span>
-            <strong>{earnedChallengeXp}/{maxChallengeXp}</strong>
-          </span>
-        </div>
-        {mode === "game" && (
-          <>
-            <button
-              className={`hud-btn${explorerOpen ? " active" : ""}`}
-              onClick={() => setState((p) => ({ ...p, explorerOpen: !p.explorerOpen }))}
-              title="Toggle Explorer (Ctrl+E)"
-              aria-pressed={explorerOpen}
-              style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
-            >
-              <FontAwesomeIcon icon={faFolder} style={{ fontSize: "0.74rem" }} />
-              <span>Explorer</span>
-            </button>
-            {editorFile && (
-              <button
-                className={`hud-btn${editorOpen ? " active" : ""}`}
-                onClick={() => setState((p) => ({ ...p, editorOpen: !p.editorOpen }))}
-                title="Toggle Editor (Ctrl+O)"
-                aria-pressed={editorOpen}
-                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
-              >
-                <FontAwesomeIcon icon={faFileAlt} style={{ fontSize: "0.74rem" }} />
-                <span>Editor</span>
-              </button>
-            )}
-          </>
-        )}
+
         <button
+          type="button"
           className="hud-btn"
           onClick={toggleDarkMode}
-          title="Toggle dark mode"
+          title={darkMode ? "Switch to light mode (T)" : "Switch to dark mode (T)"}
           aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-          style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
         >
-          <FontAwesomeIcon icon={darkMode ? faSun : faMoon} style={{ fontSize: "0.76rem" }} />
-          <span>{darkMode ? "Light" : "Dark"}</span>
+          {darkMode ? <Sun size={13} /> : <Moon size={13} />}
+          <span className="hud-btn-label">{darkMode ? "Light" : "Dark"}</span>
         </button>
+
         {mode === "recruiter" && (
           <a
-            href="mailto:workwithkomalreddy@gmail.com"
+            href={`mailto:${pd.profile.email}`}
             className="hud-btn cta"
-            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+            title="Email Komal Reddy"
           >
-            <FontAwesomeIcon icon={faEnvelope} style={{ fontSize: "0.76rem" }} />
-            <span>Contact</span>
+            <Mail size={13} />
+            <span className="hud-btn-label">Contact</span>
           </a>
         )}
       </div>

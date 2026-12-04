@@ -2,51 +2,97 @@ import { useEffect } from "react";
 import { useAppContext } from "../context/AppContext";
 
 export function useKeyboardShortcuts() {
-  const { state, setState, setMode, toggleDarkMode } = useAppContext();
+  const { state, setState, setMode, toggleDarkMode, closeTab } = useAppContext();
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      // Don't intercept if user is typing in input or textarea
       const targetTag = e.target?.tagName?.toLowerCase();
-      const isInput = targetTag === "input" || targetTag === "textarea";
+      const isInput =
+        targetTag === "input" ||
+        targetTag === "textarea" ||
+        e.target?.isContentEditable;
 
-      // Global Esc: close modals or editor
+      // Escape closes active modals / palette / shortcuts popover
       if (e.key === "Escape") {
-        if (state.resetModalOpen) {
-          setState((prev) => ({ ...prev, resetModalOpen: false }));
+        if (state.commandPaletteOpen) {
+          setState((p) => ({ ...p, commandPaletteOpen: false }));
           return;
         }
-        if (state.editorOpen && !isInput) {
-          setState((prev) => ({ ...prev, editorOpen: false }));
+        if (state.profileModalOpen) {
+          setState((p) => ({ ...p, profileModalOpen: false }));
+          return;
+        }
+        if (state.shortcutsOpen) {
+          setState((p) => ({ ...p, shortcutsOpen: false }));
           return;
         }
       }
 
-      // Ctrl hotkeys
-      if (e.ctrlKey && !e.shiftKey && !e.altKey) {
-        if (e.key.toLowerCase() === "e") {
+      const mod = e.ctrlKey || e.metaKey;
+
+      // Ctrl/Cmd + K -> Command Palette
+      if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setState((p) => ({
+          ...p,
+          commandPaletteOpen: !p.commandPaletteOpen || p.commandPaletteMode !== "commands",
+          commandPaletteMode: "commands",
+        }));
+        return;
+      }
+
+      // Ctrl/Cmd + P -> Quick File Search
+      if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "p") {
+        e.preventDefault();
+        setState((p) => ({
+          ...p,
+          commandPaletteOpen: !p.commandPaletteOpen || p.commandPaletteMode !== "files",
+          commandPaletteMode: "files",
+        }));
+        return;
+      }
+
+      // Ctrl + ` -> Toggle Terminal
+      if (e.ctrlKey && !e.shiftKey && !e.altKey && e.key === "`") {
+        e.preventDefault();
+        setState((p) => ({
+          ...p,
+          mode: "workspace",
+          terminalOpen: !p.terminalOpen,
+        }));
+        return;
+      }
+
+      // Ctrl + E -> Toggle Explorer
+      if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "e") {
+        e.preventDefault();
+        setState((p) => ({ ...p, explorerOpen: !p.explorerOpen }));
+        return;
+      }
+
+      // Ctrl + W -> Close Active Tab (when in workspace mode and not in an unrelated input)
+      if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "w") {
+        if (state.mode === "workspace" && state.activeTab) {
           e.preventDefault();
-          setState((prev) => ({ ...prev, explorerOpen: !prev.explorerOpen }));
-          return;
-        }
-        if (e.key.toLowerCase() === "o") {
-          e.preventDefault();
-          if (state.editorFile) {
-            setState((prev) => ({ ...prev, editorOpen: !prev.editorOpen }));
-          }
+          closeTab(state.activeTab);
           return;
         }
       }
 
       if (isInput) return;
 
-      // Mode toggle hotkey: 'r' or 'R'
-      if (e.key === "r" || e.key === "R") {
+      if (e.key === "?") {
         e.preventDefault();
-        setMode(state.mode === "game" ? "recruiter" : "game");
+        setState((p) => ({ ...p, shortcutsOpen: !p.shortcutsOpen }));
+        return;
       }
 
-      // Theme toggle hotkey: 't' or 'T'
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        setMode(state.mode === "workspace" ? "recruiter" : "workspace");
+        return;
+      }
+
       if (e.key === "t" || e.key === "T") {
         e.preventDefault();
         toggleDarkMode();
@@ -55,5 +101,16 @@ export function useKeyboardShortcuts() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [state.mode, state.resetModalOpen, state.editorOpen, state.editorFile, setState, setMode, toggleDarkMode]);
+  }, [
+    state.mode,
+    state.commandPaletteOpen,
+    state.commandPaletteMode,
+    state.profileModalOpen,
+    state.shortcutsOpen,
+    state.activeTab,
+    setState,
+    setMode,
+    toggleDarkMode,
+    closeTab,
+  ]);
 }

@@ -1,199 +1,152 @@
-// Virtual Filesystem - mirrors portfolioData as navigable file tree
+// Virtual Filesystem - mirrors portfolioData and gitData as a navigable workspace tree
 import { portfolioData as pd } from "../data/portfolioData";
+import { gitBranches, gitCommits, simulatedGitStatus } from "../data/gitData";
 
-const { character, careerPath, quests, skillCategories } = pd;
+const { profile, education, experience, projects, skillCategories } = pd;
 
-// ---- Build the virtual filesystem ----------------------------------------
 function buildFS() {
   const files = {};
 
-  // /README.md - welcome file
-  files["/README.md"] = `# ${character.name}'s Developer Code Quest
+  files["/README.md"] = `# ${profile.name}
 
-> ${character.tagline}
+${profile.role} · ${profile.location} · Currently at ${profile.currentCompany}
 
-## Quick Start
-Type \`help\` in the terminal to see all available commands.
-Type \`cat /about.md\` to read about me.
-Type \`ls\` to explore the file system.
+${profile.tagline}
 
-## Available Quests
-Run \`ls /quests/\` to see all available discovery quests.
+## Workspace Guide
+- **Explorer** (left): Browse \`experience/\`, \`projects/\`, \`profile/\`, and \`git/\`
+- **Git Graph**: Open \`/git/graph\` to inspect the simulated career commit graph, branches, and illustrative diffs
+- **Terminal** (bottom): Run \`help\`, \`git status\`, \`git log --graph --oneline\`, \`projects\`, \`whoami\`, or \`cat <file>\`
+- **Command Palette**: Press \`Ctrl+K\` for commands or \`Ctrl+P\` to jump to any file
 
----
-*${character.status}*
+## Quick Links
+- [GitHub](${profile.github})
+- [LinkedIn](${profile.linkedin})
+- Email: \`${profile.email}\`
 `;
 
-  // /about.md
-  files["/about.md"] = `# About Me
+  files["/contact.md"] = `# Contact
 
-**${character.name}**
-${character.role} · ${character.location}
-
-${character.bio.join("\n\n")}
-
-## Education
-Graduated from ${careerPath[0].company} (${careerPath[0].period})
-${careerPath[0].summary}
-
-## Currently Working At
-${character.currentGuild} — ${careerPath[careerPath.length - 1].summary}
-
-## Contact
-- Email: ${character.email}
-- GitHub: ${character.github}
-- LinkedIn: ${character.linkedin}
+- **Email**: ${profile.email}
+- **GitHub**: [${profile.github}](${profile.github})
+- **LinkedIn**: [${profile.linkedin}](${profile.linkedin})
+- **Discord**: ${profile.discord}
+- **Location**: ${profile.location}
 `;
 
-  // /skills.md
-  files["/skills.md"] = skillCategories.map(cat =>
-    `## ${cat.title}\n${cat.skills.map(s => `- **${s.name}**: ${s.role}`).join("\n")}`
-  ).join("\n\n");
+  files["/profile/about.md"] = `# About ${profile.name}
 
-  // /contact.md
-  files["/contact.md"] = `# Contact Information
+**${profile.role}** · ${profile.location}  
+Current Role: Software Engineer at **${profile.currentCompany}**
 
-- **Email**: ${character.email}
-- **GitHub**: ${character.github}
-- **LinkedIn**: ${character.linkedin}
-- **Discord**: ${character.discord}
-- **Location**: ${character.location}
+${profile.bio.join("\n\n")}
+
+## Technical Focus
+${profile.coreFocus.map((f) => `- **${f.title}**: ${f.desc}`).join("\n")}
 `;
 
-  // /experience/ - one file per career entry
-  careerPath.forEach((c) => {
-    files[`/experience/${c.id}.md`] = `# ${c.role}
-**${c.company}** · ${c.period}
-${c.location ? `📍 ${c.location}` : ""}
+  files["/profile/skills.md"] = `# Technical Skills
 
-${c.summary}
+${skillCategories
+  .map(
+    (cat) =>
+      `## ${cat.title}\n${cat.skills
+        .map((s) => `- **${s.name}**: ${s.context}`)
+        .join("\n")}`
+  )
+  .join("\n\n")}
+`;
 
-## Commit Log
-${c.commitLog.map(l => `- ${l}`).join("\n")}
+  files["/profile/education.md"] = `# Education
+
+## ${education.institution} (${education.shortName})
+- **Degree**: ${education.degree}
+- **Period**: ${education.period}
+- **Location**: ${education.location}
+- **CPI**: ${education.cpi}
+- **Honors**: ${education.honors.join(", ")}
+
+${education.summary}
+
+## Core Coursework
+${education.coursework.map((c) => `- ${c}`).join("\n")}
+`;
+
+  experience.forEach((exp) => {
+    files[`/experience/${exp.id}.md`] = `# ${exp.role}
+**${exp.company}** · ${exp.period} · ${exp.location}
+
+${exp.summary}
+
+## Contributions
+${exp.contributions.map((c) => `- ${c}`).join("\n")}
 
 ## Tech Stack
-${c.techStack.join(", ")}
-
-## Badge
-🏆 ${c.badge}
+${exp.techStack.map((t) => `- ${t}`).join("\n")}
 `;
   });
 
-  // /projects/ - one file per project
-  quests.forEach((q) => {
-    files[`/projects/${q.id}.md`] = `# ${q.title}
-**Category**: ${q.category}
-**Difficulty**: ${q.difficulty}
-**Status**: ${q.status}
+  projects.forEach((proj) => {
+    files[`/projects/${proj.id}.md`] = `# ${proj.title}
 
-${q.desc}
+**Repository**: \`${proj.repoName}\` · **Category**: ${proj.category} · **Status**: ${proj.status}
 
-## Engineering Challenges
-${q.challenges}
+${proj.description}
+
+## Features
+${proj.features.map((f) => `- ${f}`).join("\n")}
+
+## Implementation Details
+${proj.implementationDetails}
 
 ## Tech Stack
-${q.techList.join(", ")}
+${proj.techStack.join(", ")}
 
 ## Links
-${q.codeLink ? `- Code: ${q.codeLink}` : ""}
-${q.rolllink ? `- Live: ${q.rolllink}` : ""}
+${proj.repoUrl ? `- GitHub Repository: [${proj.repoUrl}](${proj.repoUrl})` : ""}
+${proj.liveUrl ? `- Live Deployment: [${proj.liveUrl}](${proj.liveUrl})` : ""}
 `;
   });
 
-  // /quests/ - discovery quest files
-  files["/quests/01-identity.md"] = `# Quest 1: Clean Up a Profile
-Write a JavaScript function that cleans up a name, handle, and location.
+  // Simulated Git files (interactive views in EditorPanel + readable text in terminal)
+  files["/git/graph"] = "SPECIAL_VIEW:GIT_GRAPH";
+  files["/git/diff"] = "SPECIAL_VIEW:GIT_DIFF";
 
-## Your Task
-Run \`challenge 1\` and finish the \`normalizeIdentity(profile)\` function.
+  files["/git/log"] = [
+    "# Simulated Portfolio Git Log (Illustrative Timeline)",
+    "# Real repository histories are hosted on GitHub: https://github.com/komalreddy3",
+    "",
+    ...gitCommits.map(
+      (c) =>
+        `commit ${c.hash} (${c.branch})${c.isMerge ? " [merge]" : ""}\nAuthor: ${c.author}\nPeriod: ${c.period}\n\n    ${c.message}\n    ${c.summary}\n`
+    ),
+  ].join("\n");
 
-## Extra Things to Find
-Read \`/about.md\`, find \`/hidden/.secret\`, and run \`whoami\`.
+  files["/git/branches"] = [
+    "# Simulated Git Branches",
+    "",
+    ...gitBranches.map(
+      (b) =>
+        `${b.isDefault ? "*" : " "} ${b.name.padEnd(24)} ${b.head}  ${b.description}${
+          b.realRepoUrl ? `\n    GitHub: ${b.realRepoUrl}` : ""
+        }`
+    ),
+  ].join("\n");
 
-## Hint
-Use the string tools \`trim()\` and \`toLowerCase()\`. Return a new object.
-`;
+  files["/git/status"] = [
+    `On branch ${simulatedGitStatus.branch} (simulated client-side workspace)`,
+    `Remote: ${simulatedGitStatus.remote} (${simulatedGitStatus.remoteUrl})`,
+    "",
+    "Changes staged for review:",
+    ...simulatedGitStatus.staged.map((f) => `  modified:   ${f.path} (${f.note})`),
+    "",
+    "Tracked workspace files:",
+    ...simulatedGitStatus.unstaged.map((f) => `  modified:   ${f.path} (${f.note})`),
+    "",
+    "Tip: Open /git/graph for the interactive commit graph or /git/diff for diffs.",
+  ].join("\n");
 
-  files["/quests/02-techstack.md"] = `# Quest 2: Remove Duplicate Imaging Events
-Write a JavaScript function that removes older copies of imaging updates.
-
-## Your Task
-Run \`challenge 2\` and finish the \`dedupeStudyEvents(events)\` function.
-
-## Extra Things to Find
-Read \`/experience/appzoy.md\` and \`/skills.md\`, then run \`skills\`.
-
-## Hint
-Use the study ID and update type to group events. Keep the event with the largest revision number.
-`;
-
-  files["/quests/03-projects.md"] = `# Quest 3: Count Attendance Records
-Write a JavaScript function that counts each student's latest valid attendance record.
-
-## Your Task
-Run \`challenge 3\` and finish the \`summarizeAttendance(records)\` function.
-
-## Extra Things to Find
-Read \`/projects/attendance-go.md\` and \`/projects/mrs.md\`, then run \`projects\`.
-
-## Hint
-Keep one record per student. Count records that are invalid or replaced as ignored.
-`;
-
-  files["/quests/04-career.md"] = `# Quest 4: Check Which Pods Need Help
-Write a JavaScript function that finds pods whose ready count does not match the desired count.
-
-## Your Task
-Run \`challenge 4\` and finish the \`reconcilePodEvents(events)\` function.
-
-## Extra Things to Find
-Read the files in \`/experience/\`, then run \`experience\`.
-
-## Hint
-For each pod, keep the update with the largest revision number. Skip pods that already match.
-`;
-
-  files["/quests/05-hidden.md"] = `# Quest 5: Prepare Events to Send Again
-Write a JavaScript function that safely prepares events to send after an outage.
-
-## Your Task
-Run \`challenge 5\` and finish the \`planSafeReplay(request)\` function.
-
-## Extra Things to Find
-Read \`/hidden/.fun_facts.md\`, try \`sudo hire komal\`, and check the contact details.
-
-## Hint
-Skip handled and repeated events. Keep their order, send only up to the limit, and count what remains.
-`;
-
-  // /hidden/ - easter eggs
-  files["/hidden/.fun_facts.md"] = `# Hidden Developer Insights 🎉
-
-## Fun Facts About Komal
-- 🍫 Chocolate is non-negotiable. If cake doesn't have chocolate, it's just bread.
-- ❄️ Strongly prefers winter over summer. Sweating is not in the UX spec.
-- 🕵️ Claims to be able to debug your code AND your alibi.
-- 🧹 Cleans for fun. "It's like debugging real life — instant results, no CI/CD needed."
-- 💧 Skincare is a second tech stack. Running on [hydrate(), moisturize(), 'SPF.js'].
-- 📺 K-dramas are a serious hobby, not a distraction.
-
-## Personal Tagline
-"${character.tagline}"
-
-## Secret Command
-Try this in the terminal: \`sudo hire komal\`
-`;
-
-  files["/hidden/.secret"] = `IDENTITY UNLOCKED
-Name: ${character.name}
-Handle: @${character.handle}
-Class: ${character.class}
-Location: ${character.location}
-Current Mission: ${character.status}
-`;
-
-  // Build directory nodes from file paths
-  const dirs = new Set(["/", "/experience", "/projects", "/quests", "/hidden"]);
+  const dirs = new Set(["/", "/experience", "/projects", "/profile", "/git"]);
   Object.keys(files).forEach((p) => {
     const parts = p.split("/").filter(Boolean);
     let cur = "";
@@ -249,13 +202,23 @@ export function listDirectory(path) {
 
 export function resolvePath(cwd, target) {
   if (!target || target === "~") return "/";
-  if (target.startsWith("/")) return target.replace(/\/+$/, "") || "/";
-  if (target === "..") {
-    const parts = cwd.split("/").filter(Boolean);
-    parts.pop();
-    return "/" + parts.join("/");
-  }
-  if (target === ".") return cwd;
-  const base = cwd === "/" ? "" : cwd;
-  return base + "/" + target;
+  const cleaned = target.replace(/\/+$/, "") || "/";
+  if (cleaned.startsWith("/")) return cleaned;
+  const parts = (cwd === "/" ? [] : cwd.split("/").filter(Boolean));
+  target.split("/").filter(Boolean).forEach((seg) => {
+    if (seg === "..") parts.pop();
+    else if (seg !== ".") parts.push(seg);
+  });
+  return "/" + parts.join("/");
+}
+
+export function getAllFiles() {
+  return Object.keys(VFS)
+    .filter((k) => VFS[k] !== "DIR")
+    .map((path) => ({
+      path,
+      name: path.split("/").pop(),
+      folder: path.slice(0, path.lastIndexOf("/")) || "/",
+      content: VFS[path],
+    }));
 }

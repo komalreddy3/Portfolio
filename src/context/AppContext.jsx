@@ -1,27 +1,28 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { getNode } from "../virtualFS";
 
 export const AppContext = createContext(null);
 
-const STORAGE_KEY = "dcq_state";
+const STORAGE_KEY = "kr_workspace_state";
 
 const DEFAULT_STATE = {
-  mode: "game",        // "game" | "recruiter"
-  darkMode: false,
+  mode: "workspace", // "workspace" | "recruiter"
+  darkMode: true,
   cwd: "/",
   terminalOutput: [],
   commandHistory: [],
-  historyIdx: -1,
-  editorFile: null,
-  editorContent: "",
   explorerOpen: true,
-  editorOpen: true,
-  discovered: {},
-  completedChallenges: {},
-  questProgress: {},
-  xp: 0,
-  achievements: [],
-  resetModalOpen: false,
-  pendingAchievement: null,
+  terminalOpen: true,
+  openTabs: ["/README.md"],
+  activeTab: "/README.md",
+  recentFiles: ["/README.md"],
+  activeGitBranch: "main",
+  selectedCommitHash: "sim-f9c12a",
+  selectedDiffId: "diff-dicom-event",
+  commandPaletteOpen: false,
+  commandPaletteMode: "commands", // "commands" | "files"
+  profileModalOpen: false,
+  shortcutsOpen: false,
 };
 
 function loadPersisted() {
@@ -29,15 +30,30 @@ function loadPersisted() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
+    const validTabs = Array.isArray(parsed.openTabs)
+      ? parsed.openTabs.filter((p) => {
+          const n = getNode(p);
+          return n !== null && n !== "DIR";
+        })
+      : null;
+
     return {
-      mode:               parsed.mode || "game",
-      darkMode:           !!parsed.darkMode,
-      cwd:                parsed.cwd || "/",
-      discovered:         parsed.discovered || {},
-      completedChallenges: parsed.completedChallenges || {},
-      questProgress:      parsed.questProgress || {},
-      xp:                 parsed.xp || 0,
-      achievements:       parsed.achievements || [],
+      mode: parsed.mode === "recruiter" ? "recruiter" : "workspace",
+      darkMode: typeof parsed.darkMode === "boolean" ? parsed.darkMode : true,
+      terminalOpen: typeof parsed.terminalOpen === "boolean" ? parsed.terminalOpen : true,
+      openTabs: validTabs && validTabs.length > 0 ? validTabs : ["/README.md"],
+      activeTab:
+        parsed.activeTab && getNode(parsed.activeTab) && getNode(parsed.activeTab) !== "DIR"
+          ? parsed.activeTab
+          : validTabs && validTabs.length > 0
+          ? validTabs[0]
+          : "/README.md",
+      recentFiles: Array.isArray(parsed.recentFiles)
+        ? parsed.recentFiles.filter((p) => {
+            const n = getNode(p);
+            return n !== null && n !== "DIR";
+          }).slice(0, 6)
+        : ["/README.md"],
     };
   } catch {
     return {};
@@ -45,10 +61,11 @@ function loadPersisted() {
 }
 
 export function AppContextProvider({ children }) {
-  const persisted = loadPersisted();
-  const [state, _setState] = useState({ ...DEFAULT_STATE, ...persisted });
+  const [state, _setState] = useState(() => ({
+    ...DEFAULT_STATE,
+    ...loadPersisted(),
+  }));
 
-  // Apply theme on mount and whenever darkMode changes
   useEffect(() => {
     document.documentElement.setAttribute(
       "data-theme",
@@ -56,23 +73,27 @@ export function AppContextProvider({ children }) {
     );
   }, [state.darkMode]);
 
-  // Persist selected slices
   useEffect(() => {
-    const toSave = {
-      mode:               state.mode,
-      darkMode:           state.darkMode,
-      cwd:                state.cwd,
-      discovered:         state.discovered,
-      completedChallenges: state.completedChallenges,
-      questProgress:      state.questProgress,
-      xp:                 state.xp,
-      achievements:       state.achievements,
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+    try {
+      const toSave = {
+        mode: state.mode,
+        darkMode: state.darkMode,
+        terminalOpen: state.terminalOpen,
+        openTabs: state.openTabs,
+        activeTab: state.activeTab,
+        recentFiles: state.recentFiles,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+    } catch {
+      // Ignore storage quota errors
+    }
   }, [
-    state.mode, state.darkMode, state.cwd,
-    state.discovered, state.completedChallenges,
-    state.questProgress, state.xp, state.achievements,
+    state.mode,
+    state.darkMode,
+    state.terminalOpen,
+    state.openTabs,
+    state.activeTab,
+    state.recentFiles,
   ]);
 
   const setState = useCallback((updater) => {
@@ -86,44 +107,63 @@ export function AppContextProvider({ children }) {
   }, [setState]);
 
   const setMode = useCallback((m) => {
-    setState((prev) => ({ ...prev, mode: m }));
+    setState((prev) => ({ ...prev, mode: m === "recruiter" ? "recruiter" : "workspace" }));
   }, [setState]);
 
-  const resetAll = useCallback(() => {
-    _setState((prev) => ({
-      ...DEFAULT_STATE,
-      mode:     prev.mode,
-      darkMode: prev.darkMode,
-    }));
-    localStorage.removeItem(STORAGE_KEY);
-  }, []);
-
-  const unlockAchievement = useCallback((id, title, desc, icon, xpAmt = 0) => {
-    _setState((prev) => {
-      if (prev.achievements.includes(id)) return prev;
+  const openFile = useCallback((path) => {
+    const node = getNode(path);
+    if (!node || node === "DIR") return;
+    setState((prev) => {
+      const openTabs = prev.openTabs.includes(path)
+        ? prev.openTabs
+        : [...prev.openTabs, path];
+      const recentFiles = [
+        path,
+        ...prev.recentFiles.filter((p) => p !== path),
+      ].slice(0, 6);
       return {
         ...prev,
-        xp:             prev.xp + xpAmt,
-        achievements:   [...prev.achievements, id],
-        pendingAchievement: { id, title, desc, icon, xp: xpAmt },
+        mode: "workspace",
+        openTabs,
+        activeTab: path,
+        recentFiles,
       };
     });
-  }, []);
+  }, [setState]);
 
-  const clearAchievementToast = useCallback(() => {
-    setState((prev) => ({ ...prev, pendingAchievement: null }));
+  const closeTab = useCallback((path) => {
+    setState((prev) => {
+      const idx = prev.openTabs.indexOf(path);
+      if (idx === -1) return prev;
+      const nextTabs = prev.openTabs.filter((p) => p !== path);
+      let nextActive = prev.activeTab;
+      if (prev.activeTab === path) {
+        nextActive = nextTabs[idx] || nextTabs[idx - 1] || null;
+      }
+      return {
+        ...prev,
+        openTabs: nextTabs,
+        activeTab: nextActive,
+      };
+    });
+  }, [setState]);
+
+  const setActiveTab = useCallback((path) => {
+    setState((prev) => ({ ...prev, activeTab: path }));
   }, [setState]);
 
   return (
-    <AppContext.Provider value={{
-      state,
-      setState,
-      toggleDarkMode,
-      setMode,
-      resetAll,
-      unlockAchievement,
-      clearAchievementToast,
-    }}>
+    <AppContext.Provider
+      value={{
+        state,
+        setState,
+        toggleDarkMode,
+        setMode,
+        openFile,
+        closeTab,
+        setActiveTab,
+      }}
+    >
       {children}
     </AppContext.Provider>
   );
