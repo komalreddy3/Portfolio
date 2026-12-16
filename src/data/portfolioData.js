@@ -18,6 +18,7 @@ export const portfolioData = {
     bio: [
       "I'm Komal, a Software Engineer at AppZoy.",
       "I like reading how other companies' systems break. Incident RCAs and engineering blogs are my favourite kind of reading.",
+      "In August 2026 I gave my first guest lecture, at RNSIT in Bengaluru.",
       "Lately it's system design, and far too much time on X.",
       "Off the clock it's badminton, which I love, and movies. I'm also very particular about keeping things organised and clean.",
     ],
@@ -25,6 +26,7 @@ export const portfolioData = {
     intro: [
       "I'm Komal, a Software Engineer at AppZoy.",
       "I like reading how other companies' systems break. Incident RCAs and engineering blogs are my favourite kind of reading.",
+      "In August 2026 I gave my first guest lecture, at RNSIT in Bengaluru.",
     ],
     // [label, text]
     notes: [
@@ -41,6 +43,21 @@ export const portfolioData = {
       { title: "Documentation", desc: "Writing technical docs, and keeping them up to date." },
     ],
   },
+
+  talks: [
+    {
+      id: "rnsit-2026",
+      date: "Aug 2026",
+      title: "Engineering Intelligence for Healthcare",
+      where: "RNSIT, Bengaluru",
+      summary: "A guest session for faculty at RNSIT's week-long programme on AI in healthcare, with IEEE Bangalore Section.",
+      topics: "I covered how LLMs work, choosing a model, writing prompts, and keeping a person in the loop.",
+      photos: [
+        { src: "/talk-poster.webp", thumb: "/talk-poster-thumb.webp", w: 2400, h: 1698, alt: "Event poster for RNSIT's One-Week Faculty Development Programme on Artificial Intelligence in Healthcare, 24 to 29 August 2026, listing the resource persons, including me" },
+        { src: "/talk-memento.webp", thumb: "/talk-memento-thumb.webp", w: 800, h: 600, alt: "The RNSIT memento I was given after the session, next to an envelope addressed to Ms. Komal" },
+      ],
+    },
+  ],
 
   education: {
     id: "nit-manipur",

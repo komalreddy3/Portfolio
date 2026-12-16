@@ -47,6 +47,15 @@ ${profile.bio.join("\n\n")}
 ${profile.coreFocus.map((f) => `- **${f.title}**: ${f.desc}`).join("\n")}
 `;
 
+  files["/profile/talks.md"] = `# Talks
+
+${pd.talks
+  .map((t) => `## ${t.title}\n**${t.date}** · ${t.where}\n\n${t.summary} ${t.topics}`)
+  .join("\n\n")}
+
+Posts are coming soon.
+`;
+
   files["/profile/skills.md"] = `# Technical Skills
 
 ${skillCategories

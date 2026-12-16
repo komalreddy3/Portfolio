@@ -6,6 +6,7 @@ import { Icon } from "./Icons";
 const SECTIONS = [
   ["about", "About"],
   ["experience", "Experience"],
+  ["writing", "Writing & Talks"],
   ["work", "Built"],
   ["contact", "Contact"],
 ];

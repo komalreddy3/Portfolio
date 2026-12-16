@@ -43,8 +43,8 @@ export default function HomePage() {
         <Tools />
         <About />
         <Experience />
-        <Work />
         <Writing />
+        <Work />
         <WorkspaceTeaser />
         <Contact />
       </main>
@@ -305,14 +305,79 @@ function Work() {
   );
 }
 
+function Lightbox({ photos, index, onClose, onMove }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (index == null) { if (d.open) d.close(); return; }
+    if (!d.open) d.showModal();
+  }, [index]);
+  useEffect(() => {
+    if (index == null || photos.length < 2) return;
+    const key = (e) => {
+      if (e.key === "ArrowRight") onMove(1);
+      if (e.key === "ArrowLeft") onMove(-1);
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [index, photos.length, onMove]);
+  const p = index == null ? null : photos[index];
+  return (
+    <dialog ref={ref} className="pv" aria-label="Photo" onClose={onClose} onClick={(e) => e.target === ref.current && onClose()}>
+      {p && (
+        <>
+          <img src={assetUrl(p.src)} alt={p.alt} width={p.w} height={p.h} />
+          <button className="pv-x" type="button" onClick={onClose} aria-label="Close photo"><Icon name="plus" /></button>
+          {photos.length > 1 && (
+            <div className="pv-nav">
+              <button type="button" onClick={() => onMove(-1)} aria-label="Previous photo">←</button>
+              <span>{index + 1} / {photos.length}</span>
+              <button type="button" onClick={() => onMove(1)} aria-label="Next photo">→</button>
+            </div>
+          )}
+        </>
+      )}
+    </dialog>
+  );
+}
+
 function Writing() {
+  const [view, setView] = useState(null); // [talk id, photo index]
+  const talk = view && pd.talks.find((t) => t.id === view[0]);
+  const move = (step) => setView(([id, i]) => {
+    const n = pd.talks.find((t) => t.id === id).photos.length;
+    return [id, (i + step + n) % n];
+  });
   return (
     <section className="sec wr" id="writing" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <div className="sh reveal">
-          <h2>Writing <span className="soon">soon<Icon name="pen-arrow" /></span></h2>
-        </div>
-        <p className="wr-line reveal">First few posts on the way.</p>
+        <div className="sh reveal"><h2>Writing &amp; Talks</h2></div>
+        <ul className="wr-list">
+          {pd.talks.map((t) => (
+            <li key={t.id} className="reveal">
+              <span className="d">{t.date}</span>
+              <div>
+                <h3>{t.title}</h3>
+                <p>{t.summary} {t.topics}</p>
+                <p className="tools">Talk · {t.where}</p>
+              </div>
+              {t.photos && (
+                <div className="ph-row">
+                  {t.photos.map((p, i) => (
+                    <a key={p.src} href={assetUrl(p.src)} onClick={(e) => { e.preventDefault(); setView([t.id, i]); }}>
+                      <img src={assetUrl(p.thumb || p.src)} alt={p.alt} width={p.w} height={p.h} loading="lazy" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </li>
+          ))}
+          <li className="reveal">
+            <span className="d soon">soon<Icon name="pen-arrow" /></span>
+            <div><p>First few posts on the way.</p></div>
+          </li>
+        </ul>
+        <Lightbox photos={talk ? talk.photos : []} index={view ? view[1] : null} onClose={() => setView(null)} onMove={move} />
       </div>
     </section>
   );
