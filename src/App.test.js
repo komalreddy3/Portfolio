@@ -6,6 +6,10 @@ import App from './App';
 import { getNode, listDirectory } from './virtualFS';
 import { runCommand, commandRegistry } from './commands/registry';
 
+beforeAll(() => {
+  window.scrollTo = jest.fn();
+});
+
 describe('Virtual File System (VFS)', () => {
   test('has core files, only retained projects, and reverse chronological experience', () => {
     expect(getNode('/')).toBe('DIR');
@@ -58,8 +62,9 @@ describe('Terminal & Career Git Command Registry', () => {
   });
 });
 
-describe('Developer Workspace & Recruiter UI Integration', () => {
-  test('renders Software Engineer identity and opens /etc/developer/identity modal', () => {
+describe('Portfolio Homepage & Preserved Developer Workspace', () => {
+  test('renders professional portfolio as the primary experience', () => {
+    window.location.hash = '#/';
     render(
       <AppContextProvider>
         <App />
@@ -68,25 +73,52 @@ describe('Developer Workspace & Recruiter UI Integration', () => {
 
     expect(screen.getAllByText('Komal Reddy').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Software Engineer').length).toBeGreaterThan(0);
-
-    const identityBtn = screen.getByLabelText(/Open developer identity modal/i);
-    fireEvent.click(identityBtn);
-    expect(screen.getByText(/cat \/etc\/developer\/identity/i)).toBeInTheDocument();
-    expect(screen.getAllByText('Software Engineer at AppZoy').length).toBeGreaterThan(0);
+    expect(screen.getByText(/I build software and backend systems that solve real-world problems/i)).toBeInTheDocument();
+    expect(screen.getByText(/Medical Imaging & DICOM Processing Pipeline/i)).toBeInTheDocument();
+    expect(screen.getByText(/School Attendance Management/i)).toBeInTheDocument();
+    expect(screen.getByText(/Explore my workspace/i)).toBeInTheDocument();
   });
 
-  test('switches to Recruiter view with updated experience, education, and projects', () => {
+  test('navigates to project detail page and engineering reader', () => {
+    window.location.hash = '#/projects/attendance-go';
     render(
       <AppContextProvider>
         <App />
       </AppContextProvider>
     );
 
+    expect(screen.getByRole('heading', { name: /School Attendance Management/i })).toBeInTheDocument();
+    expect(screen.getByText(/Engineering Decisions/i)).toBeInTheDocument();
+
+    window.location.hash = '#/engineering/reader-layout-preview';
+    render(
+      <AppContextProvider>
+        <App />
+      </AppContextProvider>
+    );
+
+    expect(screen.getByText(/Article Reader Layout & Formatting Reference/i)).toBeInTheDocument();
+  });
+
+  test('navigates to Workspace and preserves identity modal and Recruiter view', () => {
+    window.location.hash = '#/workspace';
+    render(
+      <AppContextProvider>
+        <App />
+      </AppContextProvider>
+    );
+
+    const identityBtn = screen.getByLabelText(/Open developer identity modal/i);
+    fireEvent.click(identityBtn);
+    expect(screen.getByText(/cat \/etc\/developer\/identity/i)).toBeInTheDocument();
+    expect(screen.getAllByText('Software Engineer at AppZoy').length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByLabelText(/Close developer identity modal/i));
+
     const recruiterTab = screen.getByRole('tab', { name: /Recruiter/i });
     fireEvent.click(recruiterTab);
     expect(screen.getByText('What I Focus On')).toBeInTheDocument();
     expect(screen.getAllByText(/9\.43/).length).toBeGreaterThan(0);
     expect(screen.getByText('School Attendance Management')).toBeInTheDocument();
-    expect(screen.queryByText('Counter App')).not.toBeInTheDocument();
   });
 });

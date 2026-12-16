@@ -188,6 +188,68 @@ export const portfolioData = {
     }
   ],
 
+  // Engineering contributions attributed to company roles (non-confidential architectural overview)
+  engineeringWork: [
+    {
+      id: "medical-imaging-pipeline",
+      title: "Medical Imaging & DICOM Processing Pipeline",
+      attribution: "AppZoy · Engineering Contribution",
+      domain: "Healthcare Systems & Backend",
+      diagramType: "dicom",
+      shortDescription:
+        "Backend workflows for ingesting, processing, and routing DICOM medical imaging studies across services.",
+      problem:
+        "Medical imaging workflows involve large DICOM studies and multi-step processing that need reliable coordination between the DICOM server, backend processors, web viewer, and deployed containers.",
+      contribution:
+        "Contributed to DICOM processing workflows with Orthanc, worked on GCP Pub/Sub event messaging, helped containerize and deploy components with Docker Swarm, and debugged cross-service pipeline issues.",
+      approach:
+        "Decoupled workflow steps using Google Cloud Pub/Sub events around Orthanc DICOM storage and OHIF viewer integration, keeping components containerized via Docker Swarm.",
+      decisions: [
+        "Use asynchronous Pub/Sub messaging between stages so processing steps remain decoupled and easier to trace.",
+        "Maintain detailed debugging and workflow documentation alongside service changes for faster incident diagnosis."
+      ],
+      techStack: ["Orthanc", "DICOM", "OHIF", "Node.js", "Python", "GCP Pub/Sub", "Docker Swarm"]
+    },
+    {
+      id: "hms-lis-ai-integrations",
+      title: "HL7 V2 Healthcare Interoperability & AI Integrations",
+      attribution: "AppZoy · Engineering Contribution",
+      domain: "Integrations & AI Services",
+      diagramType: "hl7",
+      shortDescription:
+        "Interoperability support for Hospital and Laboratory Information Systems alongside dedicated AI service integrations.",
+      problem:
+        "Healthcare software needs to exchange structured clinical and lab messages with external HMS and LIS systems while keeping optional AI capabilities cleanly separated from core clinical paths.",
+      contribution:
+        "Worked on HL7 V2 support for HMS and LIS integrations, contributed to dedicated AI service integrations using OpenAI APIs, and debugged integration issues across services.",
+      approach:
+        "Handled HL7 V2 message flows for interoperability and isolated AI capabilities behind dedicated service integrations rather than embedding them directly into core messaging handlers.",
+      decisions: [
+        "Isolate AI calls inside dedicated service integrations so core healthcare messaging remains predictable and testable."
+      ],
+      techStack: ["HL7 V2", "Node.js", "Python", "React", "OpenAI APIs"]
+    },
+    {
+      id: "k8s-remediation-cli",
+      title: "Kubernetes Auto-Remediation & Developer CLI",
+      attribution: "Devtron Inc. · Engineering Contribution",
+      domain: "Distributed Systems & Tooling",
+      diagramType: "k8s",
+      shortDescription:
+        "Event-driven Kubernetes remediation watcher and Cobra CLI tooling built in Go.",
+      problem:
+        "Cluster events that require manual intervention slow down operations, and engineers need direct CLI commands to update, delete, and configure notifications cleanly.",
+      contribution:
+        "Contributed to an auto-remediation watcher in Go monitoring Kubernetes events, worked on NATS Pub-Sub messaging between orchestrator and notifier services, and added Cobra CLI commands.",
+      approach:
+        "Watched Kubernetes cluster events in Go and published state changes over NATS Pub-Sub so orchestrator and notifier components remained cleanly decoupled.",
+      decisions: [
+        "Separate event observation (watcher/orchestrator) from delivery (notifier) over NATS Pub-Sub."
+      ],
+      techStack: ["Go", "Kubernetes", "NATS Pub-Sub", "Cobra CLI", "Helm", "Linux"]
+    }
+  ],
+
   projects: [
     {
       id: "attendance-go",
@@ -195,10 +257,19 @@ export const portfolioData = {
       title: "School Attendance Management",
       category: "Backend & Orchestration",
       status: "Repository Available",
+      diagramType: "attendance",
       description:
         "I built this attendance management backend service in Go with PostgreSQL storage, JWT role authentication, and Kubernetes deployment configs.",
+      problem:
+        "Track student and staff attendance through a structured REST API with role-based access, relational data integrity, and reproducible container deployments.",
+      contribution:
+        "Designed and implemented the Go service, database layer, authentication middleware, and container orchestration manifests.",
       implementationDetails:
         "I used Wire for dependency injection, Gorilla Mux for REST routing, Go-PG for PostgreSQL queries, and wrote Docker and Kubernetes deployment manifests.",
+      engineeringDecisions: [
+        "Used compile-time dependency injection with Google Wire to keep handler, service, and repository wiring explicit.",
+        "Added both Docker and Kubernetes manifests so the service runs identically locally and in a cluster."
+      ],
       features: [
         "REST API in Go with Gorilla Mux routing",
         "JWT authentication and CORS support",
@@ -220,8 +291,15 @@ export const portfolioData = {
       status: "Live",
       description:
         "I built a movie recommendation app that combines popularity-based, content-based (TF-IDF), and collaborative filtering (KNN) methods.",
+      problem:
+        "Provide relevant film recommendations across different signals—overall popularity, metadata similarity, and user-item patterns.",
+      contribution:
+        "Built the data preprocessing pipeline, implemented TF-IDF and KNN similarity models in Python, and deployed the interactive Streamlit web app.",
       implementationDetails:
         "I worked with sparse movie metadata matrices using TF-IDF vectorization and KNN classification, and deployed the interface on Streamlit Cloud.",
+      engineeringDecisions: [
+        "Combined content-based TF-IDF vectors with KNN similarity to handle both metadata matching and neighborhood scoring cleanly."
+      ],
       features: [
         "Popularity-based, content-based, and collaborative filtering recommendations",
         "TF-IDF vectorization and KNN similarity matching",
@@ -241,8 +319,15 @@ export const portfolioData = {
       status: "Live",
       description:
         "I built a memory sequence game in React where players repeat random patterns of lights and sounds as levels get harder.",
+      problem:
+        "Keep animated sequence playback, browser audio cues, and rapid user clicks synchronized without race conditions or input lag.",
+      contribution:
+        "Implemented the React state machine, audio feedback hooks, and responsive game board.",
       implementationDetails:
         "I synchronized state timers with audio playback and handled fast button clicks without input lag.",
+      engineeringDecisions: [
+        "Managed sequence progression and timeout cleanup explicitly inside React hooks to avoid overlapping playback states."
+      ],
       features: [
         "Random sequence generation with increasing difficulty",
         "Synchronized visual highlights and sound cues",

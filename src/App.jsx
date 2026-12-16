@@ -1,23 +1,21 @@
 import React from "react";
-import { useAppContext } from "./context/AppContext";
-import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
-import TopHUD from "./components/common/TopHUD";
-import Workspace from "./components/layout/Workspace";
-import RecruiterView from "./components/recruiter/RecruiterView";
-import IdentityModal from "./components/common/IdentityModal";
-import CommandPalette from "./components/common/CommandPalette";
+import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import ProjectDetailPage from "./pages/ProjectDetailPage";
+import EngineeringPage from "./pages/EngineeringPage";
+import WorkspacePage from "./pages/WorkspacePage";
 
 export default function App() {
-  const { state } = useAppContext();
-
-  useKeyboardShortcuts();
-
   return (
-    <div className="app-root">
-      <TopHUD />
-      {state.mode === "workspace" ? <Workspace /> : <RecruiterView />}
-      <IdentityModal />
-      <CommandPalette />
-    </div>
+    <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
+        <Route path="/engineering" element={<EngineeringPage />} />
+        <Route path="/engineering/:slug" element={<EngineeringPage />} />
+        <Route path="/workspace" element={<WorkspacePage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </HashRouter>
   );
 }

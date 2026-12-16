@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   Terminal,
   Briefcase,
@@ -9,6 +10,7 @@ import {
   Keyboard,
   Command,
   Mail,
+  ArrowLeft,
 } from "lucide-react";
 import { useAppContext } from "../../context/AppContext";
 import { portfolioData as pd } from "../../data/portfolioData";
@@ -20,24 +22,35 @@ export default function TopHUD() {
 
   return (
     <header className="top-hud" role="banner">
-      {/* Left: Profile Avatar & Identity Trigger */}
-      <button
-        type="button"
-        className="hud-brand-btn"
-        onClick={() => setState((p) => ({ ...p, profileModalOpen: true }))}
-        title="Open my profile (/etc/developer/identity)"
-        aria-label="Open developer identity modal"
-      >
-        <img
-          src={assetUrl(pd.profile.avatar)}
-          alt={pd.profile.name}
-          className="hud-avatar"
-        />
-        <span className="hud-brand-text">
-          <span className="hud-name">{pd.profile.name}</span>
-          <span className="hud-role">{pd.profile.role}</span>
-        </span>
-      </button>
+      {/* Left: Back to Portfolio + Profile Avatar & Identity Trigger */}
+      <div className="hud-left-group">
+        <Link
+          to="/"
+          className="hud-btn hud-portfolio-back"
+          title="Return to main portfolio"
+        >
+          <ArrowLeft size={13} />
+          <span className="hud-btn-label">Portfolio</span>
+        </Link>
+
+        <button
+          type="button"
+          className="hud-brand-btn"
+          onClick={() => setState((p) => ({ ...p, profileModalOpen: true }))}
+          title="Open my profile (/etc/developer/identity)"
+          aria-label="Open developer identity modal"
+        >
+          <img
+            src={assetUrl(pd.profile.avatar)}
+            alt={pd.profile.name}
+            className="hud-avatar"
+          />
+          <span className="hud-brand-text">
+            <span className="hud-name">{pd.profile.name}</span>
+            <span className="hud-role">{pd.profile.role}</span>
+          </span>
+        </button>
+      </div>
 
       {/* Center: Workspace / Recruiter Mode Toggle */}
       <div className="mode-pill" role="tablist" aria-label="View mode">
