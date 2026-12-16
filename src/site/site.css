@@ -224,6 +224,9 @@ html.locked{overflow:hidden}
   .site .xh{grid-template-columns:minmax(0,1fr) 40px;row-gap:8px}
   .site .yr{grid-column:1}.site .role{grid-column:1}.site .dur{grid-column:1;text-align:left}.site .pm{grid-column:2;grid-row:1/4}
   .site .xin{grid-template-columns:minmax(0,1fr)}
+  .site .now{display:flex;width:fit-content;margin:10px 0 0}
+  .site .xr.open .xh{padding-bottom:12px}
+  .site .xin{row-gap:14px}
   .site .wsc{grid-template-columns:minmax(0,1fr)}
   .site .mgrid{grid-template-columns:minmax(0,1fr)}
   .site .por{order:-1;width:170px;margin:60px 0 0 8px}
