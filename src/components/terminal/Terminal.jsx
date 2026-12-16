@@ -15,9 +15,9 @@ import { listDirectory, resolvePath } from "../../virtualFS";
 import { gitBranches } from "../../data/gitData";
 
 const WELCOME = [
-  { text: "Komal Reddy · Software Engineer Workspace", type: "banner" },
+  { text: "komal@workspace", type: "banner" },
   {
-    text: "Type 'help' for commands, or click a quick command above.",
+    text: "Type 'help' to see what you can run.",
     type: "muted",
   },
   { text: "", type: "" },
@@ -58,7 +58,6 @@ export default function Terminal({ height, onResizeStart }) {
     if (state.terminalOutput.length === 0) {
       setState((prev) => ({ ...prev, terminalOutput: WELCOME }));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -296,7 +295,7 @@ export default function Terminal({ height, onResizeStart }) {
           autoCorrect="off"
           spellCheck={false}
           aria-label="Terminal command input"
-          placeholder="help, git status, git log --graph --oneline, projects..."
+          placeholder="type help"
         />
       </div>
     </div>

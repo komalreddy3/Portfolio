@@ -1,11 +1,12 @@
 import React, { useEffect, useRef } from "react";
-import { X, Mail, ExternalLink, FolderGit2, Briefcase } from "lucide-react";
+import { TransitionLink } from "../../utils/routeTransition";
+import { X, Mail, ExternalLink, FolderGit2, ArrowLeft } from "lucide-react";
 import { useAppContext } from "../../context/AppContext";
 import { portfolioData as pd } from "../../data/portfolioData";
 import { assetUrl } from "../../utils/assets";
 
 export default function IdentityModal() {
-  const { state, setState, openFile, setMode } = useAppContext();
+  const { state, setState, openFile } = useAppContext();
   const closeBtnRef = useRef(null);
 
   useEffect(() => {
@@ -38,7 +39,7 @@ export default function IdentityModal() {
             type="button"
             className="modal-close-btn"
             onClick={close}
-            aria-label="Close developer identity modal"
+            aria-label="Close"
           >
             <X size={16} />
           </button>
@@ -57,22 +58,15 @@ export default function IdentityModal() {
               </h2>
               <div className="identity-role">{profile.status}</div>
               <div className="identity-edu">
-                {education.shortName} · B.Tech CSE ({education.cpi} CPI · Gold Medalist)
+                {education.shortName} · B.Tech CSE · {education.cpi} CPI · two gold medals
               </div>
             </div>
-          </div>
-
-          <div className="identity-manifest" aria-label="My developer manifest">
-            <div><span className="im-key">NAME:</span> <span>{profile.name}</span></div>
-            <div><span className="im-key">ROLE:</span> <span>{profile.role}</span></div>
-            <div><span className="im-key">FOCUS:</span> <span>{profile.focusSummary}</span></div>
-            <div><span className="im-key">STATUS:</span> <span>{profile.status}</span></div>
           </div>
 
           <p className="identity-intro">{profile.tagline}</p>
 
           <div className="identity-interests">
-            <div className="identity-sublabel">My Technical Interests</div>
+            <div className="identity-sublabel">Interested in</div>
             <div className="identity-tags">
               {profile.interests.map((item) => (
                 <span key={item} className="identity-tag">{item}</span>
@@ -116,19 +110,12 @@ export default function IdentityModal() {
             }}
           >
             <FolderGit2 size={14} />
-            <span>Explore My Projects</span>
+            <span>See my projects</span>
           </button>
-          <button
-            type="button"
-            className="repo-btn"
-            onClick={() => {
-              close();
-              setMode("recruiter");
-            }}
-          >
-            <Briefcase size={14} />
-            <span>Recruiter View</span>
-          </button>
+          <TransitionLink to="/" kind="back" className="repo-btn">
+            <ArrowLeft size={14} />
+            <span>Back to the portfolio</span>
+          </TransitionLink>
         </div>
       </div>
     </div>

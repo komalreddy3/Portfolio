@@ -79,7 +79,6 @@ export default function GitDiffView() {
         </span>
       </div>
 
-      {/* Quick Presets */}
       <div className="diff-presets" role="group" aria-label="Quick comparisons">
         {diffPresets.map((preset) => {
           const isActive = preset.fromId === fromId && preset.toId === toId;
@@ -102,7 +101,6 @@ export default function GitDiffView() {
         })}
       </div>
 
-      {/* Milestone Selectors + Layout Toggle */}
       <div className="diff-toolbar">
         <div className="diff-selectors">
           <label className="diff-select-wrap">
@@ -162,7 +160,6 @@ export default function GitDiffView() {
         </div>
       </div>
 
-      {/* Diff Output */}
       <div className="diff-card">
         <div className="diff-card-header">
           <div>

@@ -4,7 +4,6 @@ import {
   FileText,
   GitCommit,
   FileDiff,
-  Briefcase,
   Terminal as TerminalIcon,
   Sun,
   Moon,
@@ -17,7 +16,7 @@ import { useAppContext } from "../../context/AppContext";
 import { getAllFiles } from "../../virtualFS";
 
 export default function CommandPalette() {
-  const { state, setState, openFile, setMode, toggleDarkMode } = useAppContext();
+  const { state, setState, openFile, toggleDarkMode } = useAppContext();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
@@ -99,17 +98,6 @@ export default function CommandPalette() {
         action: () => setState((p) => ({ ...p, profileModalOpen: true })),
       },
       {
-        id: "switch-mode",
-        label:
-          state.mode === "workspace"
-            ? "Switch to Recruiter Mode"
-            : "Switch to Workspace",
-        hint: "R",
-        icon: <Briefcase size={14} />,
-        action: () =>
-          setMode(state.mode === "workspace" ? "recruiter" : "workspace"),
-      },
-      {
         id: "toggle-theme",
         label: state.darkMode ? "Switch to Light Mode" : "Switch to Dark Mode",
         hint: "T",
@@ -124,7 +112,6 @@ export default function CommandPalette() {
         action: () =>
           setState((p) => ({
             ...p,
-            mode: "workspace",
             terminalOpen: !p.terminalOpen,
           })),
       },
@@ -136,18 +123,15 @@ export default function CommandPalette() {
         action: () =>
           setState((p) => ({
             ...p,
-            mode: "workspace",
             explorerOpen: !p.explorerOpen,
           })),
       },
     ],
     [
-      state.mode,
       state.darkMode,
       state.terminalOpen,
       state.explorerOpen,
       openFile,
-      setMode,
       toggleDarkMode,
       setState,
     ]

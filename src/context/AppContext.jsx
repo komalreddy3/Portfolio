@@ -6,8 +6,7 @@ export const AppContext = createContext(null);
 const STORAGE_KEY = "kr_workspace_state";
 
 const DEFAULT_STATE = {
-  mode: "workspace", // "workspace" | "recruiter"
-  darkMode: true,
+  darkMode: false,
   cwd: "/",
   terminalOutput: [],
   commandHistory: [],
@@ -39,8 +38,6 @@ function loadPersisted() {
       : null;
 
     return {
-      mode: parsed.mode === "recruiter" ? "recruiter" : "workspace",
-      darkMode: typeof parsed.darkMode === "boolean" ? parsed.darkMode : true,
       terminalOpen: typeof parsed.terminalOpen === "boolean" ? parsed.terminalOpen : true,
       openTabs: validTabs && validTabs.length > 0 ? validTabs : ["/README.md"],
       activeTab:
@@ -67,20 +64,23 @@ export function AppContextProvider({ children }) {
   const [state, _setState] = useState(() => ({
     ...DEFAULT_STATE,
     ...loadPersisted(),
+    darkMode: document.documentElement.dataset.theme === "dark",
   }));
 
+  // Same theme key as the main site
   useEffect(() => {
-    document.documentElement.setAttribute(
-      "data-theme",
-      state.darkMode ? "dark" : "light"
-    );
+    const theme = state.darkMode ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("kr-theme", theme);
+    } catch {
+      // storage can be blocked
+    }
   }, [state.darkMode]);
 
   useEffect(() => {
     try {
       const toSave = {
-        mode: state.mode,
-        darkMode: state.darkMode,
         terminalOpen: state.terminalOpen,
         openTabs: state.openTabs,
         activeTab: state.activeTab,
@@ -88,11 +88,9 @@ export function AppContextProvider({ children }) {
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
     } catch {
-      // Ignore storage quota errors
+      // storage can be full or blocked
     }
   }, [
-    state.mode,
-    state.darkMode,
     state.terminalOpen,
     state.openTabs,
     state.activeTab,
@@ -109,10 +107,6 @@ export function AppContextProvider({ children }) {
     setState((prev) => ({ ...prev, darkMode: !prev.darkMode }));
   }, [setState]);
 
-  const setMode = useCallback((m) => {
-    setState((prev) => ({ ...prev, mode: m === "recruiter" ? "recruiter" : "workspace" }));
-  }, [setState]);
-
   const openFile = useCallback((path) => {
     const node = getNode(path);
     if (!node || node === "DIR") return;
@@ -126,7 +120,6 @@ export function AppContextProvider({ children }) {
       ].slice(0, 6);
       return {
         ...prev,
-        mode: "workspace",
         openTabs,
         activeTab: path,
         recentFiles,
@@ -161,7 +154,6 @@ export function AppContextProvider({ children }) {
         state,
         setState,
         toggleDarkMode,
-        setMode,
         openFile,
         closeTab,
         setActiveTab,

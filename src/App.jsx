@@ -1,21 +1,33 @@
-import React from "react";
-import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
-import HomePage from "./pages/HomePage";
-import ProjectDetailPage from "./pages/ProjectDetailPage";
-import EngineeringPage from "./pages/EngineeringPage";
-import WorkspacePage from "./pages/WorkspacePage";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import HomePage from "./site/HomePage";
+
+import { loadWorkspace, loadedWorkspace } from "./workspaceLoader";
+
+// workspace is a separate chunk
+const LazyWorkspace = lazy(() => loadWorkspace().then((Page) => ({ default: Page })));
+
+function WorkspaceRoute() {
+  const Page = loadedWorkspace();
+  if (Page) return <Page />;
+  return (
+    <Suspense fallback={<p style={{ padding: 24, fontFamily: "system-ui" }}>Loading the workspace…</p>}>
+      <LazyWorkspace />
+    </Suspense>
+  );
+}
 
 export default function App() {
   return (
-    <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
-        <Route path="/engineering" element={<EngineeringPage />} />
-        <Route path="/engineering/:slug" element={<EngineeringPage />} />
-        <Route path="/workspace" element={<WorkspacePage />} />
+        <Route
+          path="/workspace"
+          element={<WorkspaceRoute />}
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   );
 }

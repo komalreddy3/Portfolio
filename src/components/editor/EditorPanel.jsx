@@ -55,7 +55,6 @@ export default function EditorPanel() {
 
   return (
     <section className="editor-panel" aria-label="Central Editor">
-      {/* Tab Bar */}
       <div className="editor-tabs-bar" role="tablist" aria-label="Open files">
         <div className="editor-tabs-scroll">
           {openTabs.map((path) => {
@@ -97,7 +96,6 @@ export default function EditorPanel() {
         </div>
       </div>
 
-      {/* Breadcrumb & View Controls */}
       {activeTab && content && (
         <div className="editor-breadcrumb-bar">
           <div className="editor-breadcrumb">
@@ -145,7 +143,6 @@ export default function EditorPanel() {
         </div>
       )}
 
-      {/* Editor Body */}
       <div className="editor-content">
         {!activeTab || !content ? (
           <div className="editor-empty-state">

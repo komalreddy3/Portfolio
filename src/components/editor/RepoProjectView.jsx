@@ -14,7 +14,6 @@ export default function RepoProjectView({ project }) {
 
   return (
     <div className="repo-view">
-      {/* Repository Header */}
       <div className="repo-header">
         <div className="repo-title-row">
           <FolderGit2 size={18} className="repo-icon" />
@@ -64,13 +63,11 @@ export default function RepoProjectView({ project }) {
         </div>
       </div>
 
-      {/* Overview / README */}
       <section className="repo-section">
         <div className="repo-section-label">README.md</div>
         <p className="repo-desc">{project.description}</p>
       </section>
 
-      {/* Tech Stack */}
       <section className="repo-section">
         <div className="repo-section-label">Tech Stack</div>
         <div className="repo-tags">
@@ -82,7 +79,6 @@ export default function RepoProjectView({ project }) {
         </div>
       </section>
 
-      {/* Modules & Architecture */}
       <div className="repo-two-col">
         <section className="repo-section">
           <div className="repo-section-label">
@@ -90,7 +86,7 @@ export default function RepoProjectView({ project }) {
             <span>Key Components</span>
           </div>
           <ul className="repo-module-list">
-            {project.modules.map((mod) => (
+            {(project.modules || project.techStack).map((mod) => (
               <li key={mod}>
                 <code>{mod}</code>
               </li>
@@ -111,13 +107,11 @@ export default function RepoProjectView({ project }) {
         </section>
       </div>
 
-      {/* Implementation Details */}
       <section className="repo-section">
         <div className="repo-section-label">Implementation Notes</div>
         <p className="repo-impl">{project.implementationDetails}</p>
       </section>
 
-      {/* Screenshot if available */}
       {project.screenshot && (
         <section className="repo-section">
           <div className="repo-section-label">Preview</div>

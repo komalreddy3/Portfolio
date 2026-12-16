@@ -1,7 +1,6 @@
 import React from "react";
 
 function renderMarkdownLine(line, index) {
-  // Headings
   if (line.startsWith("# ")) {
     return (
       <h1 key={index} className="md-h1">
@@ -24,7 +23,6 @@ function renderMarkdownLine(line, index) {
     );
   }
 
-  // Blockquotes
   if (line.startsWith("> ")) {
     return (
       <blockquote key={index} className="md-blockquote">
@@ -33,12 +31,10 @@ function renderMarkdownLine(line, index) {
     );
   }
 
-  // Horizontal Rule
   if (line.trim() === "---" || line.trim() === "***") {
     return <hr key={index} className="md-hr" />;
   }
 
-  // List Items
   if (line.startsWith("- ") || line.startsWith("* ")) {
     const raw = line.replace(/^[-*]\s+/, "");
     return (
@@ -48,7 +44,6 @@ function renderMarkdownLine(line, index) {
     );
   }
 
-  // Numbered list
   const numMatch = line.match(/^(\d+)\.\s+(.*)/);
   if (numMatch) {
     return (
@@ -58,12 +53,10 @@ function renderMarkdownLine(line, index) {
     );
   }
 
-  // Empty Line
   if (!line.trim()) {
     return <div key={index} style={{ height: "10px" }} />;
   }
 
-  // Paragraph
   return (
     <p key={index} className="md-p">
       {parseInline(line)}
@@ -71,11 +64,10 @@ function renderMarkdownLine(line, index) {
   );
 }
 
-// Inline formatting: **bold**, `code`, [link](url)
+// **bold**, `code` and [link](url)
 function parseInline(text) {
   if (!text) return null;
 
-  // Split by bold (**...**) and inline code (`...`)
   const parts = [];
   const regex = /(\*\*.*?\*\*|`.*?`|\[.*?\]\(.*?\))/g;
   let lastIndex = 0;

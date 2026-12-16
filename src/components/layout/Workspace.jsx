@@ -52,7 +52,6 @@ export default function Workspace() {
         </div>
       </main>
 
-      {/* Compact IDE Status Bar */}
       <footer className="status-bar" aria-label="Workspace status bar">
         <div className="status-bar-left">
           <button

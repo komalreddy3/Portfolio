@@ -1,6 +1,3 @@
-// Career-Inspired Simulated Git Data
-// Represents my professional journey and projects as a Git repository.
-// Note: This is a client-side career visualization, not a live repository history.
 
 export const gitBranches = [
   {
@@ -18,22 +15,6 @@ export const gitBranches = [
     description: "Software Engineer at AppZoy (Jul 2024 – Present).",
     color: "var(--git-branch-feat)",
     head: "8f21a9c",
-    linkedFile: "/experience/appzoy.md",
-  },
-  {
-    name: "projects/medical-imaging",
-    label: "projects/medical-imaging",
-    description: "DICOM workflows with Orthanc, GCP Pub/Sub messaging, and Docker Swarm deployments.",
-    color: "var(--git-branch-proj)",
-    head: "6b12d4e",
-    linkedFile: "/experience/appzoy.md",
-  },
-  {
-    name: "projects/healthcare-integrations",
-    label: "projects/healthcare-integrations",
-    description: "HL7 V2 support for HMS and LIS integrations, plus dedicated AI service integrations.",
-    color: "var(--git-branch-fix)",
-    head: "4a92e1b",
     linkedFile: "/experience/appzoy.md",
   },
   {
@@ -55,71 +36,19 @@ export const gitBranches = [
   },
 ];
 
-// Newest first (default git log order)
+// Newest first, like git log
 export const gitCommits = [
   {
     hash: "8f21a9c",
     branch: "career/appzoy",
-    parents: ["6b12d4e", "4a92e1b"],
-    isMerge: true,
-    message: "Started working on medical imaging systems at AppZoy",
-    period: "Jul 2024 – Present",
-    summary:
-      "I joined AppZoy as a Software Engineer, working on medical imaging systems, backend services, healthcare integrations, and containerized deployments.",
-    linkedFile: "/experience/appzoy.md",
-    linkedLabel: "Open AppZoy Experience",
-    diffPresetId: "career-progression",
-  },
-  {
-    hash: "6b12d4e",
-    branch: "projects/medical-imaging",
-    parents: ["2d71c8f"],
-    isMerge: false,
-    message: "Contributed to Orthanc-based DICOM workflows",
-    period: "Jul 2024 – Present",
-    summary:
-      "I contributed to DICOM processing workflows with Orthanc and debugged medical imaging data pipelines.",
-    linkedFile: "/experience/appzoy.md",
-    linkedLabel: "Open AppZoy Experience",
-    diffPresetId: "tech-focus",
-  },
-  {
-    hash: "2d71c8f",
-    branch: "projects/medical-imaging",
-    parents: ["9c31f5a"],
-    isMerge: false,
-    message: "Contributed to GCP Pub/Sub integrations",
-    period: "Jul 2024 – Present",
-    summary:
-      "I contributed to messaging and event communication across services using Google Cloud Pub/Sub.",
-    linkedFile: "/experience/appzoy.md",
-    linkedLabel: "Open AppZoy Experience",
-    diffPresetId: "tech-focus",
-  },
-  {
-    hash: "9c31f5a",
-    branch: "projects/medical-imaging",
     parents: ["3d84b10"],
     isMerge: false,
-    message: "Worked on Docker Swarm deployments and debugging docs",
+    message: "Joined AppZoy as a Software Engineer",
     period: "Jul 2024 – Present",
     summary:
-      "I contributed to containerizing and deploying system components with Docker Swarm, debugging service issues, and maintaining technical documentation.",
+      "Working with Orthanc and OHIF. Before that, worked with HL7 and ASTM to improve communication between healthcare systems.",
     linkedFile: "/experience/appzoy.md",
-    linkedLabel: "Open AppZoy Experience",
-    diffPresetId: "tech-focus",
-  },
-  {
-    hash: "4a92e1b",
-    branch: "projects/healthcare-integrations",
-    parents: ["3d84b10"],
-    isMerge: false,
-    message: "Worked on HL7 V2 support for HMS and LIS and AI integrations",
-    period: "Jul 2024 – Present",
-    summary:
-      "I worked on HL7 V2 support for HMS and LIS integrations and contributed to integrating AI capabilities through dedicated service integrations and OpenAI APIs.",
-    linkedFile: "/experience/appzoy.md",
-    linkedLabel: "Open AppZoy Experience",
+    linkedLabel: "Open AppZoy",
     diffPresetId: "career-progression",
   },
   {
@@ -130,9 +59,9 @@ export const gitCommits = [
     message: "Worked on Kubernetes auto-remediation and NATS Pub-Sub in Go at Devtron",
     period: "Jun 2024",
     summary:
-      "As an SDE at Devtron Inc., I contributed to an auto-remediation watcher in Go and NATS Pub-Sub communication between orchestrator and notifier services.",
+      "Worked on a Go watcher that fixes common Kubernetes problems on its own, and on NATS messaging between the orchestrator and notifier.",
     linkedFile: "/experience/devtron-sde.md",
-    linkedLabel: "Open Devtron SDE Experience",
+    linkedLabel: "Open Devtron SDE",
     diffPresetId: "devtron-growth",
   },
   {
@@ -140,12 +69,12 @@ export const gitCommits = [
     branch: "career/devtron",
     parents: ["5e19a02"],
     isMerge: false,
-    message: "Upgraded Devtron Cobra CLI commands as SDE Intern",
+    message: "Added commands to Devtron's CLI as an intern",
     period: "Jan 2024 – May 2024",
     summary:
-      "As an SDE Intern at Devtron Inc., I added update, deletion, and notification commands to the Go CLI and worked with Linux and Kubernetes clusters.",
+      "Added update, delete and notification-settings commands to the Go CLI, and tested them against real Kubernetes clusters.",
     linkedFile: "/experience/devtron-intern.md",
-    linkedLabel: "Open Devtron Intern Experience",
+    linkedLabel: "Open Devtron intern",
     diffPresetId: "devtron-growth",
   },
   {
@@ -153,12 +82,12 @@ export const gitCommits = [
     branch: "projects/personal-projects",
     parents: ["1a08f3d"],
     isMerge: false,
-    message: "Built Attendance-go, Movie Recommendation System, and Simon Game",
+    message: "Built Attendance-go, a movie recommender and Simon",
     period: "2023 – 2024",
     summary:
-      "I built backend, machine learning, and frontend projects available on my GitHub.",
+      "A Go API, a movie recommender and a Simon game. All on my GitHub.",
     linkedFile: "/projects/attendance-go.md",
-    linkedLabel: "Open Attendance-go Repo",
+    linkedLabel: "Open Attendance-go",
     realRepoUrl: "https://github.com/komalreddy3?tab=repositories",
     diffPresetId: "project-evolution",
   },
@@ -167,17 +96,16 @@ export const gitCommits = [
     branch: "main",
     parents: [],
     isMerge: false,
-    message: "Completed B.Tech in CSE at NIT Manipur (9.43 CPI · Gold Medals)",
+    message: "B.Tech CSE at NIT Manipur, 9.43 CPI, two gold medals",
     period: "2020 – 2024",
     summary:
-      "I graduated in Computer Science and Engineering from NIT Manipur with a 9.43 CPI and received the Institute Gold Medal and Chairman's Gold Medal.",
+      "B.Tech in CSE with a 9.43 CPI, plus the Institute Gold Medal and the Chairman's Gold Medal.",
     linkedFile: "/profile/education.md",
     linkedLabel: "Open Education",
     diffPresetId: "career-progression",
   },
 ];
 
-// Milestones for interactive Career & Project Diff comparison
 export const careerMilestones = [
   {
     id: "nit-manipur",
@@ -219,26 +147,11 @@ export const careerMilestones = [
     id: "appzoy",
     label: "AppZoy (Software Engineer · Jul 2024–Present)",
     role: "Software Engineer",
-    focus: "Backend engineering, medical imaging systems, healthcare integrations, and cloud infrastructure",
-    technologies: [
-      "Node.js",
-      "Python",
-      "React",
-      "Docker Swarm",
-      "DICOM",
-      "Orthanc",
-      "OHIF",
-      "HL7 V2",
-      "GCP Pub/Sub",
-      "OpenAI APIs",
-    ],
+    focus: "Backend, HL7 and ASTM, and keeping docs up to date",
+    technologies: ["Node.js", "DICOM", "Orthanc", "OHIF", "HL7 V2", "OpenAI APIs", "GCP Pub/Sub", "Docker Swarm", "React"],
     responsibilities: [
-      "Contributed to DICOM processing workflows involving Orthanc",
-      "Contributed to messaging and event communication using GCP Pub/Sub",
-      "Worked on HL7 V2 support for HMS and LIS integrations",
-      "Contributed to dedicated AI service integrations using OpenAI APIs",
-      "Contributed to containerizing and deploying components with Docker Swarm",
-      "Debugged cross-service issues and wrote technical documentation",
+      "Work mostly on the backend",
+      "Write and maintain technical documentation",
     ],
   },
   {
@@ -275,7 +188,7 @@ export const diffPresets = [
   },
   {
     id: "tech-focus",
-    label: "CS Foundation → Backend & Cloud",
+    label: "College → Backend",
     fromId: "nit-manipur",
     toId: "appzoy",
   },

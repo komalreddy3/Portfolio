@@ -1,4 +1,3 @@
-// Virtual Filesystem - mirrors portfolioData and gitData as a navigable workspace tree
 import { portfolioData as pd } from "../data/portfolioData";
 import { gitBranches, gitCommits } from "../data/gitData";
 
@@ -11,11 +10,11 @@ function buildFS() {
 
   files["/README.md"] = `# ${profile.name}
 
-${profile.role} · ${profile.location} · ${profile.status}
+${profile.status} · ${profile.location}
 
 ${profile.tagline}
 
-## How to Explore This Workspace
+## Getting around
 - **Explorer** (left): Browse \`experience/\` (newest first), \`projects/\`, \`profile/\`, and \`git/\`.
 - **Git Graph**: Open \`/git/graph\` to explore my career timeline and project branches.
 - **Git Diff**: Open \`/git/diff\` to compare how my roles, skills, and projects evolved.
@@ -39,12 +38,12 @@ ${profile.tagline}
 
   files["/profile/about.md"] = `# About Me
 
-**${profile.name}** — ${profile.role}  
-${profile.location} · ${profile.status}
+**${profile.name}**, ${profile.status}  
+${profile.location}
 
 ${profile.bio.join("\n\n")}
 
-## Focus Areas
+## What I work on
 ${profile.coreFocus.map((f) => `- **${f.title}**: ${f.desc}`).join("\n")}
 `;
 
@@ -90,7 +89,7 @@ ${education.coursework.map((c) => `- ${c}`).join("\n")}
 
 ${exp.summary}
 
-## Key Contributions
+## What I worked on
 ${bodySections}
 
 ## Technologies
@@ -120,13 +119,11 @@ ${proj.liveUrl ? `- Live Deployment: [${proj.liveUrl}](${proj.liveUrl})` : ""}
 `;
   });
 
-  // Career-inspired Git views
   files["/git/graph"] = "SPECIAL_VIEW:GIT_GRAPH";
   files["/git/diff"] = "SPECIAL_VIEW:GIT_DIFF";
 
   files["/git/log"] = [
-    "# Career & Project Git Log (Newest First)",
-    "# Career-inspired visualization based on my actual experience and projects.",
+    "# Career and projects as a git log, newest first",
     "",
     ...gitCommits.map(
       (c) =>
@@ -211,7 +208,7 @@ export function listDirectory(path) {
 
   return results.sort((a, b) => {
     if (a.isDir !== b.isDir) return a.isDir ? -1 : 1;
-    // Keep /experience in reverse chronological order
+    // Newest job first
     if (p === "/experience") {
       const idxA = EXPERIENCE_ORDER.indexOf(a.name);
       const idxB = EXPERIENCE_ORDER.indexOf(b.name);

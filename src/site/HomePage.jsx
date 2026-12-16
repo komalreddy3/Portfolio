@@ -1,0 +1,427 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { TransitionLink } from "../utils/routeTransition";
+import { loadWorkspace } from "../workspaceLoader";
+import { portfolioData as pd } from "../data/portfolioData";
+import { assetUrl } from "../utils/assets";
+import { durationSince, prefersReducedMotion, useClock, useReveal } from "./hooks";
+import { Icon, Sprite } from "./Icons";
+import Nav from "./Nav";
+import PenCursor from "./PenCursor";
+import "./site.css";
+
+const { profile, education, experience, projects, tools } = pd;
+
+export default function HomePage() {
+  const rootRef = useRef(null);
+  const clock = useClock(profile.timezone);
+  useReveal(rootRef);
+
+  useEffect(() => {
+    document.title = "Komal Reddy K";
+    // preload the workspace so opening it is instant
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2000));
+    idle(loadWorkspace);
+    // the browser tries #work before React has rendered it
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) {
+      const go = () => target.scrollIntoView({ behavior: "instant" });
+      requestAnimationFrame(go);
+      // fonts and images can move it, so scroll again
+      document.fonts?.ready.then(go);
+      if (document.readyState !== "complete") addEventListener("load", go, { once: true });
+    }
+  }, []);
+
+  return (
+    <div className="site" ref={rootRef}>
+      <Sprite />
+      <a className="skip" href="#main">Skip to content</a>
+      <Nav profile={profile} clock={clock} />
+      <main id="main">
+        <span id="top" />
+        <Hero />
+        <Tools />
+        <About />
+        <Experience />
+        <Work />
+        <Writing />
+        <WorkspaceTeaser />
+        <Contact />
+      </main>
+      <div className="wrap">
+        <footer className="foot">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span>Hyderabad · <span className="clock">{clock}</span> IST</span>
+          <a href="#top">Back to top ↑</a>
+        </footer>
+      </div>
+      <PenCursor />
+    </div>
+  );
+}
+
+const MARKS = {
+  u: { box: "0 0 240 14", d: "M3 9C50 4 95 11 140 7S215 4 237 8" },
+  c: { box: "0 0 300 100", d: "M168 8C88 2 14 18 10 50C6 84 92 96 168 93C246 90 294 74 290 44C286 14 214 2 120 12" },
+  q: { box: "0 0 240 14", d: "M3 7Q13 1 23 7T43 7T63 7T83 7T103 7T123 7T143 7T163 7T183 7T203 7T223 7T237 7" },
+};
+const PITCH = [
+  { mark: "u", text: "Software Engineer", end: ",", note: "at AppZoy since July 2024" },
+  { mark: "c", text: "gold medallist", end: ",", note: `two of them, NIT Manipur, ${education.cpi} CPI` },
+  { mark: "q", text: "loves writing docs", end: ".", note: "technical docs, and keeping them up to date" },
+];
+
+function Hero() {
+  const ref = useRef(null);
+  // scale the path to real pixels; a stretched viewBox drew only part of the mark in Chrome
+  useLayoutEffect(() => {
+    const fit = () =>
+      ref.current?.querySelectorAll("svg[data-box]").forEach((svg) => {
+        const { width: w, height: h } = svg.getBoundingClientRect();
+        if (!w || !h) return;
+        const [, , bw, bh] = svg.dataset.box.split(" ").map(Number);
+        const path = svg.querySelector("path");
+        let k = 0;
+        const d = path.dataset.d.replace(/-?\d*\.?\d+/g, (n) => (+n * (k++ % 2 ? h / bh : w / bw)).toFixed(1));
+        svg.setAttribute("viewBox", `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`);
+        path.setAttribute("d", d);
+      });
+    fit();
+    document.fonts?.ready.then(fit);
+    addEventListener("resize", fit);
+    return () => removeEventListener("resize", fit);
+  }, []);
+  return (
+    <section className="hero" id="hero" ref={ref}>
+      <div className="wrap">
+        <div className="mgrid">
+          <h1 className="pitch" aria-label={`${profile.name}. Software Engineer, gold medallist, loves writing docs.`}>
+            {PITCH.map((l, i) => (
+              <span key={l.mark} className={`ln l${i + 1}`} aria-hidden="true">
+                <span>
+                  <span className={`mk ${l.mark}`}>
+                    {l.text}
+                    <svg viewBox={MARKS[l.mark].box} data-box={MARKS[l.mark].box} preserveAspectRatio="none">
+                      <path className="draw" pathLength="1" d={MARKS[l.mark].d} data-d={MARKS[l.mark].d} />
+                    </svg>
+                  </span>
+                  {l.end}
+                </span>
+                <span className="pn">
+                  <Icon name="pen-arrow" />
+                  {l.note}
+                </span>
+              </span>
+            ))}
+          </h1>
+          <figure className="por">
+            <div className="pop">
+              <span className="bgc" />
+              <svg className="loop" viewBox="0 0 200 200" data-box="0 0 200 200" aria-hidden="true">
+                <path className="draw" pathLength="1" data-d="M112 8C52 4 8 44 10 100C12 158 62 194 112 190C166 186 196 146 192 96C188 42 146 8 84 14" d="M112 8C52 4 8 44 10 100C12 158 62 194 112 190C166 186 196 146 192 96C188 42 146 8 84 14" />
+              </svg>
+              <span className="in">
+                <img className="ph l" src={assetUrl("/komal-bw.webp")} alt={profile.name} width="920" height="920" />
+                <img className="ph d" src={assetUrl("/komal-bw-dark.webp")} alt={profile.name} width="920" height="920" />
+              </span>
+            </div>
+            <figcaption>
+              <Icon name="pen-arrow" />
+              that's me
+            </figcaption>
+          </figure>
+        </div>
+        <div className="hfoot">
+          <div className="acts">
+            <a className="btn p" href="#work">See what I've built <Icon name="down" /></a>
+            <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Tools() {
+  return (
+    <div id="tools" className="wrap tl-a" aria-label="Tools I work with">
+      <p className="tl-a-note">
+        <span className="tl-a-lbl">things I work with<Icon name="pen-arrow" /></span>
+        {tools.map((x, i) => (
+          <span key={x} className="tl-a-tool">{x}{i < tools.length - 1 && <i>,</i>}</span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
+function About() {
+  const notes = profile.notes;
+  return (
+    <section className="sec" id="about">
+      <div className="wrap">
+        <div className="sh reveal"><h2>About</h2></div>
+        <div className="ab">
+          <div className="ab-txt reveal">{profile.intro.map((p) => <p key={p}>{p}</p>)}</div>
+          <ul className="ab-notes reveal">
+            {notes.map(([k, v]) => (
+              <li key={k}>
+                <span className="k">{k}<Icon name="pen-arrow" /></span>
+                <span className="v">{v}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Row({ id, open, onToggle, current, year, role, org, badge, dur, children }) {
+  return (
+    <div className={`xr${current ? " current" : ""}${open ? " open" : ""}`}>
+      <button className="xh" type="button" aria-expanded={open} aria-controls={id} onClick={onToggle}>
+        <span className="yr">{year}</span>
+        <span className="role">
+          {role} <span>at {org}</span>
+          {badge && <span className="now"><span className="dot" />Current</span>}
+        </span>
+        <span className="dur">{dur}</span>
+        <span className="pm"><Icon name="plus" /></span>
+      </button>
+      <div className="xb" id={id}>
+        <div>
+          <div className="xin">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Experience() {
+  const [open, setOpen] = useState(() => new Set(["appzoy"]));
+  const toggle = (id) =>
+    setOpen((s) => {
+      const n = new Set(s);
+      n.has(id) ? n.delete(id) : n.add(id);
+      return n;
+    });
+
+  return (
+    <section className="sec" id="experience" style={{ paddingTop: 0 }}>
+      <div className="wrap">
+        <div className="sh reveal"><h2>Experience</h2></div>
+        <div className="xp reveal">
+          {experience.map((x) => (
+            <Row
+              key={x.id}
+              id={`x-${x.id}`}
+              open={open.has(x.id)}
+              onToggle={() => toggle(x.id)}
+              current={x.isCurrent}
+              badge={x.isCurrent}
+              year={x.yearLabel}
+              role={x.role}
+              org={x.shortCompany || x.company}
+              dur={x.isCurrent ? `${durationSince(x.start)} · Remote` : x.durationLabel}
+            >
+              <div className="meta">{x.meta.map((m, i) => <span key={m}>{i > 0 && <br />}{m}</span>)}</div>
+              <div>
+                <ul>{x.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
+                <p className="tools">{x.techStack.join(", ")}</p>
+              </div>
+            </Row>
+          ))}
+        </div>
+        <h3 className="xlabel reveal">Education</h3>
+        <div className="xp reveal">
+          <Row
+            id="x-edu"
+            open={open.has("edu")}
+            onToggle={() => toggle("edu")}
+            year="2020 — 2024"
+            role="B.Tech, Computer Science"
+            org={education.shortName}
+            dur={`${education.cpi} CPI`}
+          >
+            <div className="meta">{education.institution}</div>
+            <div>
+              <p>Graduated with the {education.honors[0]} and the {education.honors[1]}.</p>
+              <p className="tools">Data structures, Algorithms, Operating systems, Computer networks, DBMS, C and C++</p>
+            </div>
+          </Row>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Cover({ cover }) {
+  if (cover.type === "type")
+    return (
+      <div className="cov type"><div><b>{cover.title}</b><i>{cover.sub}</i></div></div>
+    );
+  if (cover.type === "logo")
+    return (
+      <div className="cov ink"><img src={assetUrl(cover.src)} alt={cover.alt} loading="lazy" /><span>{cover.note}</span></div>
+    );
+  if (cover.type === "shot")
+    return (
+      <div className="cov shot"><img src={assetUrl(cover.src)} alt={cover.alt} loading="lazy" width="1280" height="800" /></div>
+    );
+  return (
+    <div className="cov"><img src={assetUrl(cover.src)} alt={cover.alt} loading="lazy" /></div>
+  );
+}
+
+function Work() {
+  return (
+    <section className="sec" id="work" style={{ paddingTop: 0 }}>
+      <div className="wrap">
+        <div className="sh reveal"><h2>Things I've built or contributed to</h2></div>
+        <div className="wg">
+          {projects.map((p) => (
+            <article key={p.id} className={`pj${p.wide ? " wide" : ""} reveal`}>
+              <Cover cover={p.cover} />
+              <div className="pb">
+                <span className="kind">{p.kind}</span>
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+                {p.wide && <p className="tools">{p.techStack.join(", ")}</p>}
+                <div className="pl">
+                  {p.links.map((l) => (
+                    <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                      {l.label} <Icon name="arrow" width="14" height="14" />
+                      <span className="sr">(opens in a new tab)</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Writing() {
+  return (
+    <section className="sec wr" id="writing" style={{ paddingTop: 0 }}>
+      <div className="wrap">
+        <div className="sh reveal">
+          <h2>Writing <span className="soon">soon<Icon name="pen-arrow" /></span></h2>
+        </div>
+        <p className="wr-line reveal">First few posts on the way.</p>
+      </div>
+    </section>
+  );
+}
+
+const TTY = [
+  ["cmd", "whoami"],
+  ["out", `${profile.name} · ${profile.status}`],
+  ["cmd", "ls"],
+  ["out", "README.md  contact.md  experience/  git/  profile/  projects/"],
+  ["cmd", "git log --oneline -3"],
+  ["out", "8f21a9c Joined AppZoy as a Software Engineer\n3d84b10 Kubernetes auto-remediation in Go at Devtron\n1a08f3d Completed B.Tech in CSE at NIT Manipur"],
+];
+
+function Terminal() {
+  const ref = useRef(null);
+  const [lines, setLines] = useState([]); // [{k, t}]
+  const [typing, setTyping] = useState("");
+
+  useEffect(() => {
+    const el = ref.current;
+    let timers = [];
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const io = new IntersectionObserver(
+      (es) => {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        if (prefersReducedMotion()) {
+          setLines(TTY.map(([k, t]) => ({ k, t })));
+          return;
+        }
+        let i = 0;
+        const step = () => {
+          if (i >= TTY.length) return;
+          const [k, t] = TTY[i++];
+          if (k === "out") {
+            setLines((l) => [...l, { k, t }]);
+            later(step, 350);
+            return;
+          }
+          let c = 0;
+          const typeCh = () => {
+            setTyping(t.slice(0, c));
+            if (c++ < t.length) later(typeCh, 55);
+            else {
+              setTyping("");
+              setLines((l) => [...l, { k, t }]);
+              later(step, 250);
+            }
+          };
+          typeCh();
+        };
+        step();
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      timers.forEach(clearTimeout);
+    };
+  }, []);
+
+  return (
+    <div className="term" aria-hidden="true">
+      <div className="tbar"><i /><i /><i /><span style={{ marginLeft: 8 }}>komal@workspace</span></div>
+      <pre ref={ref}>
+        {lines.map((l, i) =>
+          l.k === "cmd" ? (
+            <span key={i}><span className="pr">~ $</span> {l.t}{"\n"}</span>
+          ) : (
+            <span key={i} className="dim">{l.t}{"\n"}</span>
+          )
+        )}
+        <span className="pr">~ $</span> {typing}<span className="caret" />
+      </pre>
+    </div>
+  );
+}
+
+function WorkspaceTeaser() {
+  return (
+    <section className="sec" id="workspace" style={{ paddingTop: 0 }}>
+      <div className="wrap">
+        <div className="wsc reveal">
+          <div>
+            <h2>Prefer a terminal?</h2>
+            <p>I built an IDE-style version of this site, with a file explorer, a terminal and a git-style view of my career. It's a side project to poke around in.</p>
+            <TransitionLink className="btn" to="/workspace">Open the workspace <Icon name="arrow" /></TransitionLink>
+          </div>
+          <Terminal />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const ext = { target: "_blank", rel: "noreferrer" };
+  return (
+    <section className="sec ct" id="contact" style={{ paddingTop: 0 }}>
+      <div className="wrap">
+        <div className="sh reveal"><h2>Contact</h2></div>
+        <p className="ct-line reveal">
+          Email me at <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+          <br />
+          I'm also on <a href={profile.github} {...ext}>GitHub</a>, <a href={profile.linkedin} {...ext}>LinkedIn</a> and <a href={profile.discordUrl} {...ext}>Discord</a>.
+        </p>
+      </div>
+    </section>
+  );
+}

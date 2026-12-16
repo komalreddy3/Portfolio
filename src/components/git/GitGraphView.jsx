@@ -15,8 +15,6 @@ import { gitBranches, gitCommits, diffPresets } from "../../data/gitData";
 const LANE_ORDER = {
   main: 0,
   "career/appzoy": 0,
-  "projects/medical-imaging": 1,
-  "projects/healthcare-integrations": 2,
   "career/devtron": 1,
   "projects/personal-projects": 2,
 };
@@ -68,7 +66,7 @@ export default function GitGraphView() {
       <div className="git-notice-banner">
         <Info size={14} />
         <span>
-          <strong>My Career &amp; Project Timeline</strong> — A Git-style view of my work and projects (not a live repository log).
+          <strong>My career and projects, drawn as a git graph.</strong> Not a real repository, just a fun way to read it.
         </span>
         <a
           href="https://github.com/komalreddy3?tab=repositories"
@@ -81,7 +79,6 @@ export default function GitGraphView() {
         </a>
       </div>
 
-      {/* Branch Explorer Bar */}
       <div className="git-branch-bar" role="tablist" aria-label="Filter by branch">
         <button
           type="button"
@@ -112,7 +109,6 @@ export default function GitGraphView() {
       </div>
 
       <div className="git-split-layout">
-        {/* Commit Graph List */}
         <div className="git-commit-list" role="list" aria-label="Career milestones">
           {visibleCommits.map((commit, index) => {
             const lane = LANE_ORDER[commit.branch] ?? 0;
@@ -198,7 +194,6 @@ export default function GitGraphView() {
           })}
         </div>
 
-        {/* Milestone Inspector */}
         <div className="git-inspector" aria-label="Milestone details">
           <div className="git-inspector-header">
             <div className="git-inspector-title">

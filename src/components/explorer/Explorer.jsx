@@ -104,7 +104,6 @@ export default function Explorer() {
 
   const handleSelectFile = (path) => {
     openFile(path);
-    // On mobile drawer, close explorer after selecting a file
     if (window.innerWidth <= 768) {
       setState((prev) => ({ ...prev, explorerOpen: false }));
     }

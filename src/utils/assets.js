@@ -1,11 +1,7 @@
-/**
- * Resolve public asset paths so they work both locally ("/profile.png")
- * and under a GitHub Pages repository subpath (e.g. "/Portfolio/profile.png").
- */
+// prefixes the base path if the site ever moves under a sub-folder
 export function assetUrl(path) {
   if (!path) return "";
   if (/^https?:\/\//i.test(path)) return path;
-  const base = process.env.PUBLIC_URL || "";
-  const normalized = path.startsWith("/") ? path : `/${path}`;
-  return `${base}${normalized}`;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }

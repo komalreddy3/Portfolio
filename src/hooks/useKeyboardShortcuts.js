@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useAppContext } from "../context/AppContext";
 
 export function useKeyboardShortcuts() {
-  const { state, setState, setMode, toggleDarkMode, closeTab } = useAppContext();
+  const { state, setState, toggleDarkMode, closeTab } = useAppContext();
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -12,7 +12,6 @@ export function useKeyboardShortcuts() {
         targetTag === "textarea" ||
         e.target?.isContentEditable;
 
-      // Escape closes active modals / palette / shortcuts popover
       if (e.key === "Escape") {
         if (state.commandPaletteOpen) {
           setState((p) => ({ ...p, commandPaletteOpen: false }));
@@ -30,7 +29,6 @@ export function useKeyboardShortcuts() {
 
       const mod = e.ctrlKey || e.metaKey;
 
-      // Ctrl/Cmd + K -> Command Palette
       if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setState((p) => ({
@@ -41,7 +39,6 @@ export function useKeyboardShortcuts() {
         return;
       }
 
-      // Ctrl/Cmd + P -> Quick File Search
       if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "p") {
         e.preventDefault();
         setState((p) => ({
@@ -52,27 +49,23 @@ export function useKeyboardShortcuts() {
         return;
       }
 
-      // Ctrl + ` -> Toggle Terminal
       if (e.ctrlKey && !e.shiftKey && !e.altKey && e.key === "`") {
         e.preventDefault();
         setState((p) => ({
           ...p,
-          mode: "workspace",
           terminalOpen: !p.terminalOpen,
         }));
         return;
       }
 
-      // Ctrl + E -> Toggle Explorer
       if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "e") {
         e.preventDefault();
         setState((p) => ({ ...p, explorerOpen: !p.explorerOpen }));
         return;
       }
 
-      // Ctrl + W -> Close Active Tab (when in workspace mode and not in an unrelated input)
       if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "w") {
-        if (state.mode === "workspace" && state.activeTab) {
+        if (state.activeTab) {
           e.preventDefault();
           closeTab(state.activeTab);
           return;
@@ -87,12 +80,6 @@ export function useKeyboardShortcuts() {
         return;
       }
 
-      if (e.key === "r" || e.key === "R") {
-        e.preventDefault();
-        setMode(state.mode === "workspace" ? "recruiter" : "workspace");
-        return;
-      }
-
       if (e.key === "t" || e.key === "T") {
         e.preventDefault();
         toggleDarkMode();
@@ -102,14 +89,12 @@ export function useKeyboardShortcuts() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [
-    state.mode,
     state.commandPaletteOpen,
     state.commandPaletteMode,
     state.profileModalOpen,
     state.shortcutsOpen,
     state.activeTab,
     setState,
-    setMode,
     toggleDarkMode,
     closeTab,
   ]);

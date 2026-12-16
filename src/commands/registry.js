@@ -1,4 +1,3 @@
-// Command Registry - Portfolio & Career Git Terminal
 import { getNode, listDirectory, resolvePath } from "../virtualFS";
 import { portfolioData as pd } from "../data/portfolioData";
 import { gitBranches, gitCommits, careerMilestones } from "../data/gitData";
@@ -78,7 +77,7 @@ function handleGitCommand({ state, setState }, rawArgs) {
       { text: "", type: "" },
       { text: "Working tree: clean", type: "success" },
       { text: "", type: "" },
-      { text: "Explore:", type: "" },
+      { text: "Try:", type: "" },
       { text: "  git log", type: "muted" },
       { text: "  git branch", type: "muted" },
       { text: "  git diff", type: "muted" },
@@ -132,17 +131,11 @@ function handleGitCommand({ state, setState }, rawArgs) {
     if (hasGraph) {
       const graphLines = [
         { text: "[ Career & Project Graph ]  (newest first)", type: "banner" },
-        { text: "*   8f21a9c  (career/appzoy) Started working on medical imaging systems at AppZoy", type: "success" },
-        { text: "|\\", type: "muted" },
-        { text: "| * 4a92e1b  (projects/healthcare-integrations) HL7 V2 for HMS/LIS & AI integrations", type: "" },
-        { text: "* | 6b12d4e  (projects/medical-imaging) Orthanc-based DICOM workflows", type: "" },
-        { text: "* | 2d71c8f  GCP Pub/Sub integrations", type: "" },
-        { text: "* | 9c31f5a  Docker Swarm deployments and debugging docs", type: "" },
-        { text: "|/", type: "muted" },
+        { text: "*   8f21a9c  (career/appzoy) Joined AppZoy as a Software Engineer", type: "success" },
         { text: "*   3d84b10  (career/devtron) Kubernetes auto-remediation & NATS Pub-Sub in Go", type: "" },
-        { text: "*   7c41e22  Upgraded Devtron Cobra CLI commands as SDE Intern", type: "" },
-        { text: "*   5e19a02  (projects/personal-projects) Attendance-go, MRS1_PD, and Simon Game", type: "" },
-        { text: "*   1a08f3d  (main) B.Tech CSE at NIT Manipur (9.43 CPI · Gold Medals)", type: "muted" },
+        { text: "*   7c41e22  Added commands to Devtron's CLI as an intern", type: "" },
+        { text: "*   5e19a02  (projects/personal-projects) Attendance-go, movie recommender, Simon", type: "" },
+        { text: "*   1a08f3d  (main) B.Tech CSE at NIT Manipur, 9.43 CPI, two gold medals", type: "muted" },
         { text: "", type: "" },
         { text: "Opening /git/graph in editor...", type: "muted" },
       ];
@@ -287,7 +280,7 @@ export const commandRegistry = {
     description: "Show my background",
     execute({ setState }) {
       pushLines(setState, [
-        { text: "[ About Me ]", type: "banner" },
+        { text: "[ About ]", type: "banner" },
         ...pd.profile.bio.map((line) => ({ text: line, type: "" })),
       ]);
     },
@@ -390,7 +383,7 @@ export const commandRegistry = {
     description: "Show my technical skills",
     execute({ setState }) {
       const lines = [
-        { text: "[ My Technical Skills ]", type: "banner" },
+        { text: "[ Skills ]", type: "banner" },
         ...pd.skillCategories.map((cat) => ({
           text: `  ${cat.title.padEnd(26)} ${cat.skills.map((s) => s.name).join(", ")}`,
           type: "muted",
@@ -406,7 +399,7 @@ export const commandRegistry = {
     description: "List my projects",
     execute({ setState }) {
       const lines = [
-        { text: "[ My Projects ]", type: "banner" },
+        { text: "[ Projects ]", type: "banner" },
         ...pd.projects.map((p, i) => ({
           text: `  [${String(i + 1).padStart(2, "0")}] ${p.repoName.padEnd(16)} ${p.title} (${p.category})`,
           type: "",
@@ -422,13 +415,13 @@ export const commandRegistry = {
     description: "Show my work experience (newest first)",
     execute({ setState }) {
       const lines = [
-        { text: "[ My Experience (Newest First) ]", type: "banner" },
+        { text: "[ Experience, newest first ]", type: "banner" },
         ...pd.experience.map((e) => ({
           text: `  ${e.period.padEnd(20)} ${e.role} — ${e.company}`,
           type: e.isCurrent ? "success" : "",
         })),
         { text: "", type: "" },
-        { text: "Run 'cat /experience/appzoy.md' or 'git log' to explore.", type: "muted" },
+        { text: "Run 'cat /experience/appzoy.md' or 'git log' for more.", type: "muted" },
       ];
       pushLines(setState, lines);
     },

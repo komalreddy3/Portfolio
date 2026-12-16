@@ -1,15 +1,13 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { TransitionLink } from "../../utils/routeTransition";
 import {
   Terminal,
-  Briefcase,
   Folder,
   GitCommit,
   Sun,
   Moon,
   Keyboard,
   Command,
-  Mail,
   ArrowLeft,
 } from "lucide-react";
 import { useAppContext } from "../../context/AppContext";
@@ -17,21 +15,21 @@ import { portfolioData as pd } from "../../data/portfolioData";
 import { assetUrl } from "../../utils/assets";
 
 export default function TopHUD() {
-  const { state, setState, toggleDarkMode, setMode, openFile } = useAppContext();
-  const { mode, darkMode, explorerOpen, terminalOpen, shortcutsOpen } = state;
+  const { state, setState, toggleDarkMode, openFile } = useAppContext();
+  const { darkMode, explorerOpen, terminalOpen, shortcutsOpen } = state;
 
   return (
     <header className="top-hud" role="banner">
-      {/* Left: Back to Portfolio + Profile Avatar & Identity Trigger */}
       <div className="hud-left-group">
-        <Link
+        <TransitionLink
           to="/"
+          kind="back"
           className="hud-btn hud-portfolio-back"
           title="Return to main portfolio"
         >
           <ArrowLeft size={13} />
           <span className="hud-btn-label">Portfolio</span>
-        </Link>
+        </TransitionLink>
 
         <button
           type="button"
@@ -52,33 +50,7 @@ export default function TopHUD() {
         </button>
       </div>
 
-      {/* Center: Workspace / Recruiter Mode Toggle */}
-      <div className="mode-pill" role="tablist" aria-label="View mode">
-        <button
-          type="button"
-          className={`mode-btn${mode === "workspace" ? " active" : ""}`}
-          onClick={() => setMode("workspace")}
-          role="tab"
-          aria-selected={mode === "workspace"}
-          title="Interactive Workspace (R)"
-        >
-          <Terminal size={13} />
-          <span>Workspace</span>
-        </button>
-        <button
-          type="button"
-          className={`mode-btn${mode === "recruiter" ? " active" : ""}`}
-          onClick={() => setMode("recruiter")}
-          role="tab"
-          aria-selected={mode === "recruiter"}
-          title="Recruiter Summary View (R)"
-        >
-          <Briefcase size={13} />
-          <span>Recruiter</span>
-        </button>
-      </div>
 
-      {/* Right: Workspace & Global Controls */}
       <div className="hud-controls">
         <button
           type="button"
@@ -98,8 +70,7 @@ export default function TopHUD() {
           <kbd className="hud-kbd">Ctrl+K</kbd>
         </button>
 
-        {mode === "workspace" && (
-          <>
+        <>
             <button
               type="button"
               className={`hud-btn${explorerOpen ? " active" : ""}`}
@@ -129,8 +100,7 @@ export default function TopHUD() {
               <Terminal size={13} />
               <span className="hud-btn-label">Terminal</span>
             </button>
-          </>
-        )}
+        </>
 
         <button
           type="button"
@@ -163,7 +133,6 @@ export default function TopHUD() {
               <div><kbd>Ctrl</kbd><kbd>`</kbd><span>Toggle Terminal</span></div>
               <div><kbd>Ctrl</kbd><kbd>W</kbd><span>Close Active Tab</span></div>
               <div><kbd>Ctrl</kbd><kbd>E</kbd><span>Toggle Explorer</span></div>
-              <div><kbd>R</kbd><span>Switch Workspace / Recruiter</span></div>
               <div><kbd>T</kbd><span>Toggle Light / Dark Theme</span></div>
               <div><kbd>Esc</kbd><span>Close Modal / Palette</span></div>
             </div>
@@ -181,16 +150,6 @@ export default function TopHUD() {
           <span className="hud-btn-label">{darkMode ? "Light" : "Dark"}</span>
         </button>
 
-        {mode === "recruiter" && (
-          <a
-            href={`mailto:${pd.profile.email}`}
-            className="hud-btn cta"
-            title="Email me"
-          >
-            <Mail size={13} />
-            <span className="hud-btn-label">Contact</span>
-          </a>
-        )}
       </div>
     </header>
   );
