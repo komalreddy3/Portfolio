@@ -4,7 +4,6 @@ import HomePage from "./site/HomePage";
 
 import { loadWorkspace, loadedWorkspace } from "./workspaceLoader";
 
-// workspace is a separate chunk
 const LazyWorkspace = lazy(() => loadWorkspace().then((Page) => ({ default: Page })));
 
 function WorkspaceRoute() {

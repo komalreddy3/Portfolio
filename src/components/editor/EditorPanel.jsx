@@ -28,7 +28,7 @@ function getTabIcon(path) {
 export default function EditorPanel() {
   const { state, setState, openFile, closeTab, setActiveTab } = useAppContext();
   const { openTabs, activeTab } = state;
-  const [viewMode, setViewMode] = useState("preview"); // "preview" | "raw"
+  const [viewMode, setViewMode] = useState("preview");
   const [copied, setCopied] = useState(false);
 
   const content = activeTab ? getNode(activeTab) : null;

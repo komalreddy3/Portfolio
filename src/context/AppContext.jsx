@@ -20,7 +20,7 @@ const DEFAULT_STATE = {
   diffFromId: "devtron-intern",
   diffToId: "appzoy",
   commandPaletteOpen: false,
-  commandPaletteMode: "commands", // "commands" | "files"
+  commandPaletteMode: "commands",
   profileModalOpen: false,
   shortcutsOpen: false,
 };
@@ -67,14 +67,12 @@ export function AppContextProvider({ children }) {
     darkMode: document.documentElement.dataset.theme === "dark",
   }));
 
-  // Same theme key as the main site
   useEffect(() => {
     const theme = state.darkMode ? "dark" : "light";
     document.documentElement.dataset.theme = theme;
     try {
       localStorage.setItem("kr-theme", theme);
     } catch {
-      // storage can be blocked
     }
   }, [state.darkMode]);
 
@@ -88,7 +86,6 @@ export function AppContextProvider({ children }) {
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
     } catch {
-      // storage can be full or blocked
     }
   }, [
     state.terminalOpen,

@@ -1,4 +1,3 @@
-// once loaded, render it directly to skip the Suspense fallback
 let WorkspacePage = null;
 let pending = null;
 

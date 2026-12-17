@@ -22,13 +22,11 @@ export const portfolioData = {
       "Lately it's system design, and far too much time on X.",
       "Off the clock it's badminton, which I love, and movies. I'm also very particular about keeping things organised and clean.",
     ],
-    // homepage About; the workspace uses the full bio
     intro: [
       "I'm Komal, a Software Engineer at AppZoy.",
       "I like reading how other companies' systems break. Incident RCAs and engineering blogs are my favourite kind of reading.",
       "In August 2026 I gave my first guest lecture, at RNSIT in Bengaluru.",
     ],
-    // [label, text]
     notes: [
       ["lately reading", "System design. And far too much X."],
       ["off the clock", "Badminton, which I love, and movies."],

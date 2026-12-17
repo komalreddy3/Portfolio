@@ -1,7 +1,6 @@
 import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router";
 
-// View Transitions between the site and the workspace; plain navigation as a fallback
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -10,7 +9,7 @@ const ready = (selector) =>
     const start = performance.now();
     const check = () => {
       if (document.querySelector(selector) || performance.now() - start > 1500) resolve();
-      else setTimeout(check, 16); // rAF pauses during the transition
+      else setTimeout(check, 16);
     };
     check();
   });
@@ -21,7 +20,7 @@ export function TransitionLink({ to, kind, onClick, ...props }) {
   const handle = (e) => {
     onClick?.(e);
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (!document.startViewTransition || reduced()) return; // plain navigation
+    if (!document.startViewTransition || reduced()) return;
     e.preventDefault();
 
     const root = document.documentElement;
@@ -37,7 +36,6 @@ export function TransitionLink({ to, kind, onClick, ...props }) {
       if (kind !== "back") window.scrollTo(0, 0);
       await ready(kind === "back" ? ".site .hero" : ".ws-root .workspace-app-root");
     });
-    // a skipped transition is fine
     t.ready.catch(() => {});
     t.updateCallbackDone.catch(() => {});
     t.finished.catch(() => {}).finally(() => root.classList.remove("vt-open", "vt-back"));

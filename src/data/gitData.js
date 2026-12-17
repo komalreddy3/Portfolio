@@ -36,7 +36,6 @@ export const gitBranches = [
   },
 ];
 
-// Newest first, like git log
 export const gitCommits = [
   {
     hash: "8f21a9c",

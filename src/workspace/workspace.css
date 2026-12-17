@@ -1,4 +1,3 @@
-/* Everything is under .ws-root so it can't leak into the main site */
 
 .ws-root {
   --bg:            #F6F7F9;
@@ -2312,7 +2311,6 @@ html[data-theme="dark"] .ws-root {
   .ws-root .hud-brand-text {
     display: none;
   }
-  /* the tab already shows the file name */
   .ws-root .editor-breadcrumb {
     display: none;
   }

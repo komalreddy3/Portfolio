@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 export const prefersReducedMotion = () =>
   typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// "12:15 pm" in the given time zone
 export function useClock(timeZone) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -22,7 +21,6 @@ export function useTheme() {
       try {
         localStorage.setItem("kr-theme", next);
       } catch {
-        // private mode can block storage
       }
     };
     if (!document.startViewTransition || prefersReducedMotion() || !origin) return apply();
@@ -74,7 +72,6 @@ export function useActiveSection(ids) {
   return active;
 }
 
-// "1 yr 6 mo" since a "YYYY-MM" start
 export function durationSince(start, now = new Date()) {
   const [y, m] = start.split("-").map(Number);
   const months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m) + 1;

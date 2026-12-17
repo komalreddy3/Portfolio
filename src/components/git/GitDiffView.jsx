@@ -52,7 +52,7 @@ function buildComparisonLines(fromMilestone, toMilestone) {
 
 export default function GitDiffView() {
   const { state, setState } = useAppContext();
-  const [layout, setLayout] = useState("unified"); // "unified" | "split"
+  const [layout, setLayout] = useState("unified");
 
   const fromId = state.diffFromId || "devtron-intern";
   const toId = state.diffToId || "appzoy";

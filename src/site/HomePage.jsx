@@ -18,15 +18,12 @@ export default function HomePage() {
 
   useEffect(() => {
     document.title = "Komal Reddy K";
-    // preload the workspace so opening it is instant
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2000));
     idle(loadWorkspace);
-    // the browser tries #work before React has rendered it
     const target = location.hash && document.getElementById(location.hash.slice(1));
     if (target) {
       const go = () => target.scrollIntoView({ behavior: "instant" });
       requestAnimationFrame(go);
-      // fonts and images can move it, so scroll again
       document.fonts?.ready.then(go);
       if (document.readyState !== "complete") addEventListener("load", go, { once: true });
     }
@@ -73,7 +70,6 @@ const PITCH = [
 
 function Hero() {
   const ref = useRef(null);
-  // scale the path to real pixels; a stretched viewBox drew only part of the mark in Chrome
   useLayoutEffect(() => {
     const fit = () =>
       ref.current?.querySelectorAll("svg[data-box]").forEach((svg) => {
@@ -325,7 +321,8 @@ function Lightbox({ photos, index, onClose, onMove }) {
     <dialog ref={ref} className="pv" aria-label="Photo" onClose={onClose} onClick={(e) => e.target === ref.current && onClose()}>
       {p && (
         <>
-          <img src={assetUrl(p.src)} alt={p.alt} width={p.w} height={p.h} />
+          <img key={p.src} src={assetUrl(p.src)} alt={p.alt} width={p.w} height={p.h} fetchPriority="high"
+            style={{ "--r": p.w / p.h, backgroundImage: `url(${assetUrl(p.thumb || p.src)})` }} />
           <button className="pv-x" type="button" onClick={onClose} aria-label="Close photo"><Icon name="plus" /></button>
           {photos.length > 1 && (
             <div className="pv-nav">
@@ -341,8 +338,17 @@ function Lightbox({ photos, index, onClose, onMove }) {
 }
 
 function Writing() {
-  const [view, setView] = useState(null); // [talk id, photo index]
+  const [view, setView] = useState(null);
   const talk = view && pd.talks.find((t) => t.id === view[0]);
+  const list = useRef(null);
+  useEffect(() => {
+    const el = list.current;
+    const warm = () => pd.talks.forEach((t) => t.photos?.forEach((p) => { new Image().src = assetUrl(p.src); }));
+    if (!("IntersectionObserver" in window)) return warm();
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { warm(); io.disconnect(); } }, { rootMargin: "800px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const move = (step) => setView(([id, i]) => {
     const n = pd.talks.find((t) => t.id === id).photos.length;
     return [id, (i + step + n) % n];
@@ -351,7 +357,7 @@ function Writing() {
     <section className="sec wr" id="writing" style={{ paddingTop: 0 }}>
       <div className="wrap">
         <div className="sh reveal"><h2>Writing &amp; Talks</h2></div>
-        <ul className="wr-list">
+        <ul className="wr-list" ref={list}>
           {pd.talks.map((t) => (
             <li key={t.id} className="reveal">
               <span className="d">{t.date}</span>
@@ -393,7 +399,7 @@ const TTY = [
 
 function Terminal() {
   const ref = useRef(null);
-  const [lines, setLines] = useState([]); // [{k, t}]
+  const [lines, setLines] = useState([]);
   const [typing, setTyping] = useState("");
 
   useEffect(() => {

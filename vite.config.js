@@ -3,7 +3,6 @@ import react from "@vitejs/plugin-react";
 import { copyFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-// Pages has no SPA routing, so 404.html = index.html
 const spaFallback = () => ({
   name: "spa-404-fallback",
   closeBundle() {
@@ -12,7 +11,6 @@ const spaFallback = () => ({
   },
 });
 
-// preload the headline font
 const preloadHeadlineFont = () => ({
   name: "preload-headline-font",
   transformIndexHtml: {

@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "./hooks";
 
-// Dot cursor. Mouse only, off for reduced motion.
 export default function PenCursor() {
   const curRef = useRef(null);
 
@@ -32,7 +31,6 @@ export default function PenCursor() {
       const lab = card && !link && !icon;
       cur.classList.add("on");
       cur.classList.toggle("ring", !!icon);
-      // light dot on blue
       cur.classList.toggle("inv", !!e.target.closest(".btn.p, .ws-btn:hover"));
       cur.classList.toggle("lab", !!lab);
       lbl.textContent = lab ? card.dataset.label : "";

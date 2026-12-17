@@ -1,4 +1,3 @@
-/* Everything is under .site so the workspace keeps its own styles */
 
 /* Tokens */
 :root{--bg:#FAFAF7;--card:#FFFFFF;--ink:#16140F;--mute:#5E5A52;--pen:#2633D6;--on-pen:#FFFFFF;--rule:#E4E1D8;--wash:#EEF0FF;--ok:#1F9D55;
@@ -235,7 +234,6 @@ html.locked{overflow:hidden}
   body{font-size:16px}
   .site .ws-btn .t,.site .ws-btn .ar{display:none}.site .ws-btn{gap:5px;padding:0 12px 0 10px}
   .site .nav .ws-btn .ti,.site .nav .ws-btn .tm{display:inline-block}
-  /* notes go under their line on phones */
   .site .ln{flex-direction:column;align-items:flex-start;row-gap:10px;margin-bottom:22px}
   .site .ln:last-child{margin-bottom:0}
   .site .pn{display:block;max-width:30ch;margin-left:2px;padding:1px 0 1px 12px;border-left:2px solid color-mix(in srgb,var(--pen) 55%,transparent);font-size:17px;line-height:1.3}
@@ -274,12 +272,11 @@ html.locked{overflow:hidden}
 .site .ct-line a{--ub:-4px;--uh:8px}
 
 
-/* Page transition to the workspace */
+/* Page transitions */
 :root.vt-open::view-transition-old(root){animation:vt-recede .6s cubic-bezier(.2,.7,.2,1) both}
 :root.vt-open::view-transition-new(root){animation:vt-open .62s cubic-bezier(.65,0,.15,1) both}
 @keyframes vt-open{from{clip-path:inset(var(--vt-t) var(--vt-r) var(--vt-b) var(--vt-l) round 28px)}to{clip-path:inset(0 0 0 0 round 0)}}
 @keyframes vt-recede{to{transform:scale(.96);opacity:.5;filter:blur(2px)}}
-/* and back */
 :root.vt-back::view-transition-old(root){z-index:2;animation:vt-close .42s cubic-bezier(.4,0,.2,1) both}
 :root.vt-back::view-transition-new(root){animation:vt-rise .55s cubic-bezier(.2,.7,.2,1) .08s both}
 @keyframes vt-close{to{transform:scale(.94);opacity:0;border-radius:28px}}
@@ -364,7 +361,6 @@ html.locked{overflow:hidden}
   .site .burger .lb{display:none}
   .site .burger{width:40px;padding:0;justify-content:center}
 }
-/* theme switch shrinks to one button so the name fits */
 @media (max-width:370px){
   .site .nav .wrap{gap:6px;padding-inline:14px}
   .site .brand{font-size:20px}
@@ -377,16 +373,16 @@ html.locked{overflow:hidden}
 /* Photo viewer */
 .site .pv{width:min(1100px,94vw);max-width:none;max-height:92vh;padding:0;border:0;background:none;overflow:visible}
 .site .pv::backdrop{background:rgba(14,13,11,.88)}
-.site .pv[open]{animation:fade .2s ease-out}
-.site .pv img{display:block;width:auto;height:auto;max-width:100%;max-height:82vh;margin:0 auto;border-radius:12px;background:#fff}
-.site .pv button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font:500 18px/1 var(--sans);cursor:pointer}
+.site .pv[open]{animation:pv-in .16s ease-out}
+@keyframes pv-in{from{opacity:0}}
+.site .pv img{display:block;width:min(100%,calc(82vh * var(--r)));height:auto;aspect-ratio:var(--r);margin:0 auto;border-radius:12px;background-color:#fff;background-size:cover;background-position:center}
+.site .pv button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#FAFAF7;color:#16140F;font:500 18px/1 var(--sans);cursor:pointer}
 .site .pv button:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
 .site .pv-x{position:absolute;top:-14px;right:-14px}
 .site .pv-x svg{width:20px;height:20px;transform:rotate(45deg)}
-.site .pv-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:14px;color:var(--bg);font:500 13px/1 var(--mono)}
+.site .pv-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:14px;color:#FAFAF7;font:500 13px/1 var(--mono)}
 :root:has(.site .pv[open]){overflow:hidden}
 @media (max-width:720px){.site .pv-x{top:-48px;right:0}}
-/* the viewer sits above the custom cursor, so use the normal pointer while it's open */
 :root.pen-cur:has(.site .pv[open]),:root.pen-cur:has(.site .pv[open]) *{cursor:auto}
 :root.pen-cur:has(.site .pv[open]) .pv button{cursor:pointer}
 :root:has(.site .pv[open]) .site .cur{display:none}

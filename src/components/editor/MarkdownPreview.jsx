@@ -64,7 +64,6 @@ function renderMarkdownLine(line, index) {
   );
 }
 
-// **bold**, `code` and [link](url)
 function parseInline(text) {
   if (!text) return null;
 

@@ -217,7 +217,6 @@ export function listDirectory(path) {
 
   return results.sort((a, b) => {
     if (a.isDir !== b.isDir) return a.isDir ? -1 : 1;
-    // Newest job first
     if (p === "/experience") {
       const idxA = EXPERIENCE_ORDER.indexOf(a.name);
       const idxB = EXPERIENCE_ORDER.indexOf(b.name);
