@@ -121,8 +121,7 @@ function Hero() {
                 <path className="draw" pathLength="1" data-d="M112 8C52 4 8 44 10 100C12 158 62 194 112 190C166 186 196 146 192 96C188 42 146 8 84 14" d="M112 8C52 4 8 44 10 100C12 158 62 194 112 190C166 186 196 146 192 96C188 42 146 8 84 14" />
               </svg>
               <span className="in">
-                <img className="ph l" src={assetUrl("/komal-bw.webp")} alt={profile.name} width="920" height="920" />
-                <img className="ph d" src={assetUrl("/komal-bw-dark.webp")} alt={profile.name} width="920" height="920" />
+                <img src={assetUrl(profile.avatar)} alt={profile.name} width="920" height="920" />
               </span>
             </div>
             <figcaption>

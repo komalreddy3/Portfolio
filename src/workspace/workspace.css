@@ -183,6 +183,7 @@ html[data-theme="dark"] .ws-root {
 }
 
 .ws-root .hud-avatar {
+  background: #EEF0FF;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -1885,6 +1886,7 @@ html[data-theme="dark"] .ws-root {
 }
 
 .ws-root .identity-avatar {
+  background: #EEF0FF;
   width: 64px;
   height: 64px;
   border-radius: 50%;

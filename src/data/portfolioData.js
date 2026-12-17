@@ -9,7 +9,7 @@ export const portfolioData = {
     status: "Software Engineer at AppZoy",
     focusSummary: "Backend engineering · System design · Technical writing",
     tagline: "Software Engineer at AppZoy, mostly on the backend. I like writing docs and keeping them up to date.",
-    avatar: "/komal-bw.webp",
+    avatar: "/komal.webp",
     email: "workwithkomalreddy@gmail.com",
     discord: "!KomalReddyK",
     discordUrl: "https://discord.com/users/880422564332208168",
