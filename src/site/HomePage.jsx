@@ -9,6 +9,8 @@ import Nav from "./Nav";
 import PenCursor from "./PenCursor";
 import "./site.css";
 
+const PORTRAIT_SIZES = "(max-width: 1020px) 210px, 320px";
+
 const { profile, education, experience, projects, tools } = pd;
 
 export default function HomePage() {
@@ -117,7 +119,7 @@ function Hero() {
                 <path className="draw" pathLength="1" data-d="M112 8C52 4 8 44 10 100C12 158 62 194 112 190C166 186 196 146 192 96C188 42 146 8 84 14" d="M112 8C52 4 8 44 10 100C12 158 62 194 112 190C166 186 196 146 192 96C188 42 146 8 84 14" />
               </svg>
               <span className="in">
-                <img src={assetUrl(profile.avatar)} alt={profile.name} width="920" height="920" />
+                <img src={assetUrl(profile.avatar)} srcSet={`${assetUrl("/komal-400.webp")} 400w, ${assetUrl("/komal-640.webp")} 640w, ${assetUrl(profile.avatar)} 920w`} sizes={PORTRAIT_SIZES} alt={profile.name} width="920" height="920" fetchPriority="high" />
               </span>
             </div>
             <figcaption>
