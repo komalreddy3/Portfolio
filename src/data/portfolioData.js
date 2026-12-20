@@ -15,6 +15,7 @@ export const portfolioData = {
     discordUrl: "https://discord.com/users/880422564332208168",
     github: "https://github.com/komalreddy3",
     linkedin: "https://www.linkedin.com/in/komalreddyk/",
+    medium: "https://medium.com/@workwithkomalreddy",
     bio: [
       "I'm Komal, a Software Engineer at AppZoy.",
       "I like reading how other companies' systems break. Incident RCAs and engineering blogs are my favourite kind of reading.",

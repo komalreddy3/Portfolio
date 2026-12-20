@@ -6,7 +6,7 @@
   "homepage": "https://komalreddyk.com",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/medium.mjs && vite build",
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist --dotfiles"
   },

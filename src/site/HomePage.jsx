@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { TransitionLink } from "../utils/routeTransition";
 import { loadWorkspace } from "../workspaceLoader";
 import { portfolioData as pd } from "../data/portfolioData";
+import posts from "../data/posts.json";
 import { assetUrl } from "../utils/assets";
 import { durationSince, prefersReducedMotion, useClock, useReveal } from "./hooks";
 import { Icon, Sprite } from "./Icons";
@@ -339,8 +340,13 @@ function Lightbox({ photos, index, onClose, onMove }) {
   );
 }
 
+const monthYear = (d) => d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const cover = (c, w) => (c.startsWith("http") ? c : `https://miro.medium.com/v2/resize:fit:${w}/${c}`);
+const SLIM_SHOWN = 3;
+
 function Writing() {
   const [view, setView] = useState(null);
+  const [all, setAll] = useState(false);
   const talk = view && pd.talks.find((t) => t.id === view[0]);
   const list = useRef(null);
   useEffect(() => {
@@ -355,35 +361,81 @@ function Writing() {
     const n = pd.talks.find((t) => t.id === id).photos.length;
     return [id, (i + step + n) % n];
   });
+  const featured = [
+    ...posts.slice(0, 2).map((p) => ({ kind: "post", key: p.id, date: new Date(p.date), p })),
+    ...pd.talks.map((t) => ({ kind: "talk", key: t.id, date: new Date(`1 ${t.date} UTC`), t })),
+  ].sort((a, b) => b.date - a.date);
+  const older = posts.slice(2);
+  const slim = all ? older : older.slice(0, SLIM_SHOWN);
+  const ext = { target: "_blank", rel: "noreferrer" };
   return (
     <section className="sec wr" id="writing" style={{ paddingTop: 0 }}>
       <div className="wrap">
         <div className="sh reveal"><h2>Writing &amp; Talks</h2></div>
         <ul className="wr-list" ref={list}>
-          {pd.talks.map((t) => (
-            <li key={t.id} className="reveal">
+          {featured.map(({ kind, key, date, p, t }) => kind === "post" ? (
+            <li key={key} className="reveal">
+              <span className="d">{monthYear(date)}</span>
+              <div>
+                <span className="kind">Post</span>
+                <h3><a href={p.url} {...ext}>{p.title}</a></h3>
+                <p>{p.excerpt}</p>
+                <p className="meta">{p.readMin} min read · <a href={p.url} {...ext}>Medium ↗</a></p>
+              </div>
+              {p.cover && (
+                <a className="pr" href={p.url} {...ext} tabIndex={-1} aria-hidden="true">
+                  <span className="fr post">
+                    <img src={cover(p.cover, 1000)} srcSet={`${cover(p.cover, 600)} 600w, ${cover(p.cover, 1000)} 1000w`}
+                      sizes="(max-width: 720px) 92vw, 280px" alt="" loading="lazy" />
+                  </span>
+                </a>
+              )}
+            </li>
+          ) : (
+            <li key={key} className="reveal">
               <span className="d">{t.date}</span>
               <div>
+                <span className="kind">Talk</span>
                 <h3>{t.title}</h3>
                 <p>{t.summary} {t.topics}</p>
-                <p className="tools">Talk · {t.where}</p>
+                <p className="meta">{t.where}{t.photos?.length ? ` · ${t.photos.length} photo${t.photos.length > 1 ? "s" : ""}` : ""}</p>
               </div>
-              {t.photos && (
-                <div className="ph-row">
-                  {t.photos.map((p, i) => (
-                    <a key={p.src} href={assetUrl(p.src)} onClick={(e) => { e.preventDefault(); setView([t.id, i]); }}>
-                      <img src={assetUrl(p.thumb || p.src)} alt={p.alt} width={p.w} height={p.h} loading="lazy" />
-                    </a>
+              {t.photos?.length > 0 && (
+                <a className={`pr${t.photos.length > 1 ? " two" : ""}`} href={assetUrl(t.photos[0].src)}
+                  aria-label={`Open photos from ${t.title}`} onClick={(e) => { e.preventDefault(); setView([t.id, 0]); }}>
+                  {t.photos.slice(0, 2).map((ph) => (
+                    <span key={ph.src} className="fr">
+                      <img src={assetUrl(ph.thumb || ph.src)} alt="" width={ph.w} height={ph.h} loading="lazy" />
+                    </span>
                   ))}
-                </div>
+                </a>
               )}
             </li>
           ))}
-          <li className="reveal">
-            <span className="d soon">soon<Icon name="pen-arrow" /></span>
-            <div><p>First few posts on the way.</p></div>
-          </li>
+          {slim.map((p) => (
+            <li key={p.id} className="sm reveal">
+              <span className="d">{monthYear(new Date(p.date))}</span>
+              <h3><a href={p.url} {...ext}>{p.title}</a></h3>
+              <span className="meta">{p.readMin} min read ↗</span>
+            </li>
+          ))}
+          {posts.length === 0 && (
+            <li className="reveal">
+              <span className="d soon">soon<Icon name="pen-arrow" /></span>
+              <div><p>First few posts on the way.</p></div>
+            </li>
+          )}
         </ul>
+        {posts.length > 0 && (
+          <div className="wr-end reveal">
+            {older.length > SLIM_SHOWN && (
+              <button type="button" className="more" onClick={() => setAll((v) => !v)} aria-expanded={all}>
+                {all ? "Show fewer" : "See all posts"}<Icon name="pen-arrow" />
+              </button>
+            )}
+            <a className="med" href={pd.profile.medium} {...ext}>Everything on Medium ↗</a>
+          </div>
+        )}
         <Lightbox photos={talk ? talk.photos : []} index={view ? view[1] : null} onClose={() => setView(null)} onMove={move} />
       </div>
     </section>
