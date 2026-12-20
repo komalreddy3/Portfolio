@@ -428,12 +428,12 @@ function Writing() {
         </ul>
         {posts.length > 0 && (
           <div className="wr-end reveal">
+            <a className="more" href={pd.profile.medium} {...ext}>All posts on Medium ↗</a>
             {older.length > SLIM_SHOWN && (
-              <button type="button" className="more" onClick={() => setAll((v) => !v)} aria-expanded={all}>
-                {all ? "Show fewer" : "See all posts"}<Icon name="pen-arrow" />
+              <button type="button" className="med" onClick={() => setAll((v) => !v)} aria-expanded={all}>
+                {all ? "Show fewer" : `Show ${older.length - SLIM_SHOWN} more here`}
               </button>
             )}
-            <a className="med" href={pd.profile.medium} {...ext}>Everything on Medium ↗</a>
           </div>
         )}
         <Lightbox photos={talk ? talk.photos : []} index={view ? view[1] : null} onClose={() => setView(null)} onMove={move} />

@@ -111,7 +111,7 @@ html.locked{overflow:hidden}
 
 
 /* Sections */
-.site .sec{padding:clamp(80px,10vw,144px) 0}
+.site .sec{padding:clamp(72px,6vw,96px) 0}
 .site .sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:clamp(32px,4vw,56px)}
 .site .sh h2{margin:0;font:400 clamp(36px,4.2vw,58px)/1 var(--serif);letter-spacing:-.02em}
 .site .sh p{margin:0;max-width:44ch;color:var(--mute)}
@@ -360,9 +360,9 @@ html.locked{overflow:hidden}
 .site .wr-list li.sm h3{margin:0;font-size:clamp(22px,1.9vw,26px)}
 .site .wr-list li.sm .meta{margin:0;white-space:nowrap}
 .site .wr-end{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px;margin-top:26px}
-.site .wr-end .more{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;cursor:pointer;font:italic 400 24px/1 var(--serif);color:var(--pen)}
-.site .wr-end .more svg{width:28px;height:16px;transform:scaleX(-1)}
-.site .wr-end .med{font-size:14.5px;color:var(--mute);text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--rule);transition:color .2s}
+.site .wr-end .more{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;cursor:pointer;font:italic 400 24px/1 var(--serif);color:var(--pen);text-decoration:none;transition:opacity .2s}
+.site .wr-end .more:is(:hover,:focus-visible){opacity:.75}
+.site .wr-end .med{padding:0;border:0;background:none;cursor:pointer;font:400 14.5px/1.4 var(--sans);color:var(--mute);text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--rule);transition:color .2s}
 .site .wr-end .med:is(:hover,:focus-visible){color:var(--ink)}
 @media (max-width:1020px){.site .wr-list li:has(.print){grid-template-columns:minmax(120px,200px) 1fr}.site .print{grid-column:2;width:min(100%,320px);margin-top:14px}}
 @media (max-width:720px){.site .wr-list li,.site .wr-list li:has(.print),.site .wr-list li.sm{grid-template-columns:1fr;padding:22px 0}.site .print{grid-column:auto;order:-1;width:calc(100% - 24px);margin:4px 0 14px}.site .wr-list li.sm .meta{white-space:normal}}
