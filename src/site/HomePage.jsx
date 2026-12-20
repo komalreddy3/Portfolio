@@ -383,7 +383,7 @@ function Writing() {
                 <p className="meta">{p.readMin} min read · <a href={p.url} {...ext}>Medium ↗</a></p>
               </div>
               {p.cover && (
-                <a className="pr" href={p.url} {...ext} tabIndex={-1} aria-hidden="true">
+                <a className="print" href={p.url} {...ext} tabIndex={-1} aria-hidden="true">
                   <span className="fr post">
                     <img src={cover(p.cover, 1000)} srcSet={`${cover(p.cover, 600)} 600w, ${cover(p.cover, 1000)} 1000w`}
                       sizes="(max-width: 720px) 92vw, 280px" alt="" loading="lazy" />
@@ -401,7 +401,7 @@ function Writing() {
                 <p className="meta">{t.where}{t.photos?.length ? ` · ${t.photos.length} photo${t.photos.length > 1 ? "s" : ""}` : ""}</p>
               </div>
               {t.photos?.length > 0 && (
-                <a className={`pr${t.photos.length > 1 ? " two" : ""}`} href={assetUrl(t.photos[0].src)}
+                <a className={`print${t.photos.length > 1 ? " two" : ""}`} href={assetUrl(t.photos[0].src)}
                   aria-label={`Open photos from ${t.title}`} onClick={(e) => { e.preventDefault(); setView([t.id, 0]); }}>
                   {t.photos.slice(0, 2).map((ph) => (
                     <span key={ph.src} className="fr">
